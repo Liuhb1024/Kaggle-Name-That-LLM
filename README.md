@@ -14,7 +14,7 @@
 6. [V31 Qwen3-8B 单卡推理](docs/v31-single-gpu.md)：核对适配器来源，在 3090 Ti 上测合成样本、锚点、耗时与显存。
 
 7. [q8pool 单卡训练与提交](docs/member-q8pool.md)：完整 V31 更换成员的独立实验。
-8. [opus085 候选 C3](docs/crj-candidate.md)：净新增数据审计与成对复判，C1 出分后再决定是否提交。
+8. [opus085 候选 C3](docs/crj-candidate.md)：净新增数据审计与成对复判，修订 2 加入只用于评估的原生专家参照。真实 OOF 上 CRJ 不触发，D0 时 C3 等同 C1；C1 出分后再决定是否提交。
 
 ## 项目在做什么
 

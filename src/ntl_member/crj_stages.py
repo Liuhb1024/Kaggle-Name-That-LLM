@@ -45,11 +45,13 @@ def read(path: Path) -> Any:
 def load(path: Path = CONFIG) -> dict[str, Any]:
     with path.open("rb") as stream:
         cfg = tomllib.load(stream)
-    for key in ("pins", "crj", "gates", "evaluation", "kaggle"):
+    for key in ("pins", "crj", "gates", "evaluation", "kaggle", "proxy", "d1"):
         if not isinstance(cfg.get(key), dict):
             raise ContractError(f"missing CRJ configuration section {key}")
     if cfg["crj"]["excluded_families"] != ["glm"] or not 0 < cfg["crj"]["max_change_fraction"] < 1:
         raise ContractError("unexpected CRJ preregistration")
+    if not 0 < cfg["proxy"]["native_share"] < 1 or cfg["proxy"]["license"] != "CC0 1.0":
+        raise ContractError("unexpected native yardstick preregistration")
     return cfg
 
 
@@ -229,13 +231,23 @@ def probe(cfg: dict[str, Any], a1: dict[str, Path], base: Path, data: Path, out:
 
 
 def sources_stage(cfg: dict[str, Any], out: Path) -> None:
-    from .extra_sources import replay_files, validate_registry
+    from . import extra_sources
 
     registry_path = ROOT / cfg["pins"]["sources"]
-    registry = validate_registry(read(registry_path))
-    fetched = replay_files(registry, out / "files")
+    registry = extra_sources.validate_registry(read(registry_path))
+    fetched = extra_sources.replay_files(registry, out / "files")
+    pin = cfg["proxy"]
+    native = out / "proxy" / pin["file"]
+    extra_sources.download(pin["dataset"], pin["version"], pin["file"], native, pin["bytes"])
+    if native.stat().st_size != pin["bytes"] or file_sha256(native) != pin["sha256"]:
+        raise ContractError("native yardstick SHA-256 differs from the pin")
     write_json_new(
-        out / "sources.json", {"fetched": fetched, "registry": file_sha256(registry_path)}
+        out / "sources.json",
+        {
+            "fetched": fetched,
+            "registry": file_sha256(registry_path),
+            "native_proxy": {"file": pin["file"], "sha256": pin["sha256"]},
+        },
     )
 
 
@@ -296,11 +308,72 @@ def d1_rows(new: pd.DataFrame, metadata: dict[str, Any]) -> pd.DataFrame:
     return frame[POOL_SCHEMA]
 
 
+def family_caps(counts: dict[str, int], ratio: float, ceiling: int) -> dict[str, int]:
+    """Per-class cap: no sibling may outnumber the family's smallest class by more than
+    ``ratio``, and no class exceeds ``ceiling``. Single-class families keep their rows."""
+    smallest: dict[str, int] = {}
+    for label, n in counts.items():
+        family_name = label.split("-")[0]
+        smallest[family_name] = min(smallest.get(family_name, n), n)
+    return {
+        label: int(min(n, ratio * smallest[label.split("-")[0]], ceiling))
+        for label, n in counts.items()
+    }
+
+
+def d1_sample(
+    merged: pd.DataFrame,
+    cfg_d1: dict[str, Any],
+    a1_cap: int,
+    seed: int,
+    seconds_per_row: float,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """The preregistered D1 sample; falls back to A1's cap when the projection is too long."""
+    from .pool import sample_pool
+
+    if cfg_d1["sampling"] not in {"a1_cap", "family_balanced"}:
+        raise ContractError("unknown D1 sampling rule")
+    capped = sample_pool(merged, a1_cap, seed)
+    record: dict[str, Any] = {"sampling": "a1_cap", "fallback": False, "a1_cap": a1_cap}
+    if cfg_d1["sampling"] == "a1_cap":
+        return capped, record | {"projected_stage1_hours": len(capped) * seconds_per_row / 3600}
+    caps = family_caps(
+        merged.label.value_counts().to_dict(),
+        cfg_d1["sibling_ratio"],
+        cfg_d1["max_rows_per_class"],
+    )
+    parts = [sample_pool(merged.loc[merged.label == label], caps[label], seed) for label in caps]
+    sample = pd.concat(parts).sort_values("text_sha256").reset_index(drop=True)
+    hours = len(sample) * seconds_per_row / 3600
+    if hours > cfg_d1["max_projected_stage1_hours"]:
+        projected = len(capped) * seconds_per_row / 3600
+        return capped, record | {
+            "fallback": True,
+            "rejected_projected_hours": hours,
+            "projected_stage1_hours": projected,
+        }
+    return sample, {
+        "sampling": "family_balanced",
+        "fallback": False,
+        "caps": {label: caps[label] for label in sorted(caps)},
+        "projected_stage1_hours": hours,
+    }
+
+
+def a1_seconds_per_row(a1: dict[str, Path]) -> float:
+    """A1's measured stage-1 seconds per sampled row, corrected for a resumed run."""
+    timing = read(a1["04"] / "timing.json")
+    rows = len(pd.read_parquet(a1["03"] / "stage1_sample.parquet", columns=["row_key"]))
+    trained = (timing["global_step"] - timing["resumed_step"]) / timing["global_step"]
+    if rows == 0 or not 0 < trained <= 1:
+        raise ContractError("A1 stage-1 timing cannot be projected")
+    return float(timing["seconds"]) / (rows * trained)
+
+
 def data_stage(
     cfg: dict[str, Any], a1: dict[str, Path], data: Path, sources: Path, out: Path
 ) -> None:
     from .extra_sources import run_audit
-    from .pool import sample_pool
 
     a1_cfg = load_a1()
     projection = run_audit(
@@ -323,7 +396,7 @@ def data_stage(
     if not merged.row_key.is_unique:
         raise ContractError("net-new rows overlap the locked pool")
     cap = read(a1["01"] / "smoke.json")["per_class_cap"]
-    sample = sample_pool(merged, cap, a1_cfg["seed"])
+    sample, sampling = d1_sample(merged, cfg["d1"], cap, a1_cfg["seed"], a1_seconds_per_row(a1))
     write_parquet_new(out / "d1_pool_rows.parquet", merged)
     write_parquet_new(out / "d1_stage1_sample.parquet", sample)
     recall = read(a1["08"] / "evaluation.json")["arms"]["S2"]["per_class"]
@@ -339,6 +412,7 @@ def data_stage(
             "d1_pool_rows": len(merged),
             "d1_sample_rows": len(sample),
             "d1_sample_by_class": {k: int(v) for k, v in sample.label.value_counts().items()},
+            **sampling,
         },
     )
 
@@ -415,6 +489,7 @@ def evaluation_stage(
 ) -> None:
     """Old data and method, new data only, new method only, both; then the preregistered pick."""
     from .metrics import compare, score
+    from .native_proxy import composite, load_native, member_diagnostics
     from .stages import load_predictions
 
     frame = official(data)
@@ -423,6 +498,8 @@ def evaluation_stage(
     words = frame.text.str.split().str.len().to_numpy()
     texts = frame.text.tolist()
     n = cfg["evaluation"]["bootstrap_resamples"]
+    pin = cfg["proxy"]
+    native = load_native(paths["02"] / "proxy" / pin["file"], frame, pin)
     members = {
         "D0": (
             a1["05"] / "pred.npz",
@@ -448,6 +525,18 @@ def evaluation_stage(
         arms[f"{data_arm}M1"] = swap_logp(s2, nested[data_arm]["predictions"])
         arms[f"{data_arm}_mixture_diagnostic"] = _mixture(s1, s2)
         arms[f"{data_arm}_s1_diagnostic"] = s1
+        arms[f"{data_arm}_composite_diagnostic"] = composite(native, s2, pin["native_share"])
+    arms["native_diagnostic"] = native
+    proxy = member_diagnostics(
+        native,
+        {arm: s2 for arm, (s2, _) in inputs.items()},
+        y,
+        groups,
+        folds,
+        pin["native_share"],
+        pin["member_shares"],
+        repeats=n,
+    )
     scores = {arm: score(y, lp, groups, folds, words, n) for arm, lp in arms.items()}
     pairs = [
         ("D0M1", "D0M0"),
@@ -465,8 +554,10 @@ def evaluation_stage(
     member = "D0"
     if "D1M0_minus_D0M0" in comparisons:
         d = comparisons["D1M0_minus_D0M0"]
-        if d["delta"] >= gates["d1_member_min_delta"] and (
-            d["fraction_positive"] >= gates["d1_member_min_positive_fraction"]
+        if (
+            d["delta"] >= gates["d1_member_min_delta"]
+            and d["fraction_positive"] >= gates["d1_member_min_positive_fraction"]
+            and proxy["composite_D1_minus_D0"]["delta"] >= gates["d1_member_min_composite_delta"]
         ):
             member = "D1"
     chosen = nested[member]
@@ -495,6 +586,7 @@ def evaluation_stage(
             "nested": {
                 k: {key: v[key] for key in v if key != "predictions"} for k, v in nested.items()
             },
+            "proxy": proxy,
         },
     )
     write_json_new(
@@ -506,6 +598,7 @@ def evaluation_stage(
             "rules": len(rules),
             "evidence_member": str(members[member][2]),
             "d1_trained": "D1" in members,
+            "composite_d1_minus_d0": proxy.get("composite_D1_minus_D0", {}).get("delta"),
         },
     )
 
@@ -646,6 +739,22 @@ def report_stage(
         }
         for arm, v in evaluation["arms"].items()
     }
+    pin = cfg["proxy"]
+    proxy = evaluation["proxy"]
+    summary_proxy = {
+        "source": f"{pin['dataset']} v{pin['version']} ({pin['license']})",
+        "caveat": "folds inferred and scores calibrated with true prompt groups by the publisher",
+        "native_balanced_accuracy": proxy["native_balanced_accuracy"],
+        "members": proxy["members"],
+    }
+    if "composite_D1_minus_D0" in proxy:
+        summary_proxy["composite_D1_minus_D0"] = proxy["composite_D1_minus_D0"]
+    d1_member = evaluation["comparisons"].get("D1M0_minus_D0M0")
+    d1_composite = "not_run"
+    if decision["d1_trained"] and d1_member is not None:
+        gates = cfg["gates"]
+        passed = proxy["composite_D1_minus_D0"]["delta"] >= gates["d1_member_min_composite_delta"]
+        d1_composite = "pass" if passed else "fail"
     summary = {
         "commit": job["commit"],
         "a1_commit": cfg["pins"]["a1_commit"],
@@ -662,6 +771,7 @@ def report_stage(
             for k, v in evaluation["nested"].items()
         }
         | {"comparisons": evaluation["comparisons"]},
+        "proxy": summary_proxy,
         "decision": decision["decision"],
         "gates": {
             "data_replay": "pass",
@@ -669,6 +779,7 @@ def report_stage(
             "d1_member": "pass"
             if decision["member"] == "D1"
             else ("fail" if decision["d1_trained"] else "not_run"),
+            "d1_composite": d1_composite,
             "crj": "pass" if decision["crj_enabled"] else "fail",
             "probe": "pass",
             "package": "not_run" if decision["decision"] == "withdraw" else "pass",

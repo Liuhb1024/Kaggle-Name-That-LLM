@@ -182,3 +182,71 @@ def test_apply_cell_refuses_a_reordered_submission(tmp_path):
     before = out.read_bytes()
     exec(apply_source(), env)
     assert env["CRJ_STATUS"].startswith("apply_failed") and out.read_bytes() == before
+
+
+RULE = [crj.Rule("gpt-5.6-sol", "gpt-5.6-terra", 1.0)]
+
+
+def leftovers(out):
+    return sorted(p.name for p in out.parent.iterdir() if p.name not in {out.name, "s1.npz"})
+
+
+def test_apply_cell_leaves_only_the_replaced_submission(tmp_path):
+    env, out = apply_env(tmp_path, RULE)
+    exec(apply_source(), env)
+    assert env["CRJ_STATUS"] == "applied: 4 rows" and leftovers(out) == []
+    assert pd.read_parquet(out).model.tolist() == ["gpt-5.6-terra"] * 4
+
+
+def test_apply_cell_keeps_the_c1_file_when_the_write_tears_halfway(tmp_path, monkeypatch):
+    env, out = apply_env(tmp_path, RULE)
+    before = out.read_bytes()
+
+    def torn(self, path, *args, **kwargs):
+        with open(path, "wb") as stream:
+            stream.write(before[: len(before) // 2])
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(pd.DataFrame, "to_parquet", torn)
+    exec(apply_source(), env)
+    assert out.read_bytes() == before and leftovers(out) == []
+    assert env["CRJ_STATUS"] == "apply_failed: OSError"
+
+
+def test_apply_cell_replaces_only_after_the_temporary_file_reads_back(tmp_path, monkeypatch):
+    env, out = apply_env(tmp_path, RULE)
+    before = out.read_bytes()
+    real = pd.DataFrame.to_parquet
+
+    def short(self, path, *args, **kwargs):
+        return real(self.iloc[:-1], path, *args, **kwargs)
+
+    monkeypatch.setattr(pd.DataFrame, "to_parquet", short)
+    exec(apply_source(), env)
+    assert out.read_bytes() == before and leftovers(out) == []
+    assert env["CRJ_STATUS"].startswith("apply_failed")
+
+
+def test_apply_cell_keeps_the_c1_file_when_the_rename_fails(tmp_path, monkeypatch):
+    import os
+
+    env, out = apply_env(tmp_path, RULE)
+    before = out.read_bytes()
+
+    def refuse(src, dst):
+        raise OSError("cross-device link")
+
+    monkeypatch.setattr(os, "replace", refuse)
+    exec(apply_source(), env)
+    assert out.read_bytes() == before and leftovers(out) == []
+    assert env["CRJ_STATUS"] == "apply_failed: OSError"
+
+
+def test_apply_cell_ignores_a_stale_temporary_file(tmp_path):
+    env, out = apply_env(tmp_path, RULE)
+    stale = out.parent / (out.name + ".crj-tmp")
+    stale.write_bytes(b"stale")
+    exec(apply_source(), env)
+    assert env["CRJ_STATUS"] == "applied: 4 rows"
+    assert pd.read_parquet(out).model.tolist() == ["gpt-5.6-terra"] * 4
+    assert stale.read_bytes() == b"stale"

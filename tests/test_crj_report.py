@@ -87,8 +87,14 @@ def test_crj_summary_requires_known_gates_and_commits(tmp_path):
         "fold_sha256": "d" * 64,
         "arms": {"D0M0": {"balanced_accuracy": 0.58}, "D0M1": {"balanced_accuracy": 0.59}},
         "crj": {"fixed": 3, "broken": 1},
+        "proxy": {
+            "source": "yuna5577/ntl-reference-lm-likelihood-features v1 (CC0 1.0)",
+            "caveat": "folds inferred and scores calibrated with true prompt groups",
+            "native_balanced_accuracy": 0.68,
+            "members": {"D0": {"composite_balanced_accuracy": 0.66}},
+        },
         "decision": "submit_after_c1_scores",
-        "gates": {"crj": "pass", "d1": "not_run"},
+        "gates": {"crj": "pass", "d1": "not_run", "d1_composite": "not_run"},
         "resources": {},
         "versions": {"python": "3.12.3"},
     }
@@ -97,11 +103,19 @@ def test_crj_summary_requires_known_gates_and_commits(tmp_path):
     crj_report.publish_crj(target, {"summary.json": summary, "crj_rules.json": rules})
     for path in target.iterdir():
         crj_report.check_file(path)
+    assert "native composite" in (target / "summary.md").read_text()
     bad = json.loads(json.dumps(summary))
     bad["gates"]["crj"] = "maybe"
     with pytest.raises(ContractError):
         crj_report.validate_crj("summary.json", bad)
     bad = json.loads(json.dumps(summary))
     bad["commit"] = "short"
+    with pytest.raises(ContractError):
+        crj_report.validate_crj("summary.json", bad)
+    for broken in ({}, {"native_balanced_accuracy": 0.68}, {**summary["proxy"], "caveat": ""}):
+        bad = json.loads(json.dumps(summary)) | {"proxy": broken}
+        with pytest.raises(ContractError):
+            crj_report.validate_crj("summary.json", bad)
+    bad = {k: v for k, v in summary.items() if k != "proxy"}
     with pytest.raises(ContractError):
         crj_report.validate_crj("summary.json", bad)

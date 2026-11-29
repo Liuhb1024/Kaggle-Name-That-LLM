@@ -14,11 +14,11 @@ NAMES = (
 DETAILS = (
     "CPU: verify the A1 run by digest, official train, folds and V31 source",
     "GPU: pool-only S1 readout on synthetic anchors, VRAM and throughput, V31 parity",
-    "network: replay the pinned extra-source files anonymously and verify the lock",
+    "network: replay the pinned extra-source files and the native yardstick anonymously",
     "CPU: audit, net-new tables equal to the committed report, D1 pool and gate",
     "GPU: stage 1 on the D1 sample, checkpointed (skipped when the D1 gate fails)",
     "GPU: S1 readout and five folds plus full stage 2 (skipped when the D1 gate fails)",
-    "CPU: four arms, nested re-judge, prompt bootstrap, preregistered decision",
+    "CPU: four arms, native composite, nested re-judge, prompt bootstrap, decision",
     "GPU: S1 export, fold-0 parity, anchors, rules, MANIFEST (skipped on withdraw)",
     "CPU: whitelisted public report",
 )

@@ -8,9 +8,13 @@ post-processing. Any readout or alignment failure falls back to the C1 submissio
 import hashlib
 import inspect
 import json
+import os
 import re
+import tempfile
 from pathlib import Path
 from typing import Any
+
+import pandas as pd
 
 from ntl_baseline.artifacts import write_json_new
 from ntl_baseline.data import file_sha256
@@ -71,6 +75,33 @@ def verify_crj_package(root: Path, digest: str) -> None:
         path = root / name
         if path.stat().st_size != info["bytes"] or file_sha256(path) != info["sha256"]:
             raise ValueError(f"CRJ payload mismatch: {name}")
+
+
+# Embedded into the crj-apply cell. The C1 file is only ever replaced by a complete copy.
+def replace_submission(result: pd.DataFrame, out_path: str | Path) -> None:
+    """Write beside ``out_path``, read the copy back, fsync it, then rename it over the file."""
+    target = Path(out_path)
+    handle, name = tempfile.mkstemp(
+        dir=target.parent, prefix="." + target.name + ".", suffix=".crj-tmp"
+    )
+    os.close(handle)
+    temporary = Path(name)
+    try:
+        result.to_parquet(temporary, index=False)
+        written = pd.read_parquet(temporary)
+        if (
+            list(written.columns) != ["id", "model"]
+            or len(written) != len(result)
+            or written.id.astype(str).tolist() != result.id.astype(str).tolist()
+            or written.model.tolist() != result.model.tolist()
+        ):
+            raise ValueError("re-judged submission did not read back intact")
+        with temporary.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.replace(temporary, target)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
 
 def _asset_cell(handle: str, version: int, digest: str) -> str:
@@ -156,8 +187,11 @@ print("CRJ", CRJ_STATUS)
 
 
 def _apply_cell() -> str:
-    return f"""from types import SimpleNamespace
+    return f"""from pathlib import Path
+from types import SimpleNamespace
 import math
+import os
+import tempfile
 import numpy as np
 import pandas as pd
 
@@ -166,6 +200,7 @@ SPACED_ALLOWED = {crj.SPACED_ALLOWED!r}
 ContractError = ValueError
 {inspect.getsource(crj.typography_allows)}
 {inspect.getsource(crj.apply_rules)}
+{inspect.getsource(replace_submission)}
 def crj_rules(document):
     rules = []
     for item in document["rules"]:
@@ -201,7 +236,7 @@ if CRJ_ENABLED and not FAST_COMMIT and CRJ_STATUS == "readout_ok":
         result, changed, status = crj_apply(OUT, refined_lp, query_df.text.fillna("").astype(str),
                                             query_df.id.astype(str).tolist(), CRJ_S1_PATH)
         if status == "applied":
-            result.to_parquet(OUT, index=False)
+            replace_submission(result, OUT)
         CRJ_STATUS = f"{{status}}: {{changed}} rows"
     except Exception as error:
         CRJ_STATUS = "apply_failed: " + type(error).__name__

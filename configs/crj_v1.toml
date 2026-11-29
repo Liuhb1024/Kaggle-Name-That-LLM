@@ -1,5 +1,8 @@
 run_name = "opus085-crj-v1"
 seed = 0
+# Revision 2 (2026-11-29, before any server run): adds the pinned native-expert yardstick, the
+# composite condition on the D1 member and the family-balanced D1 sample. Revision 1 is d46a9e6.
+revision = 2
 
 # Reused, digest-verified A1 artifacts. The member recipe is read from member_q8pool_v1.toml.
 [pins]
@@ -31,6 +34,8 @@ d1_weak_recall = 0.50
 d1_min_weak_class_rows = 1000
 d1_member_min_delta = 0.005
 d1_member_min_positive_fraction = 0.90
+# The D1 member must also not lower the native composite (point estimate).
+d1_member_min_composite_delta = 0.0
 probe_peak_reserved_gib = 16.0
 probe_reference_error = 0.02
 parity_argmax_agreement = 0.995
@@ -38,6 +43,30 @@ parity_mean_abs_logp = 0.02
 
 [evaluation]
 bootstrap_resamples = 10000
+
+# D1 sample (revision 2). "a1_cap" is revision 1: A1's smoke cap (6,000) for every class.
+# "family_balanced" caps each class at min(rows, sibling_ratio x smallest sibling,
+# max_rows_per_class) and falls back to "a1_cap" when the stage-1 projection from A1's
+# measured seconds per row exceeds max_projected_stage1_hours.
+[d1]
+sampling = "family_balanced"
+sibling_ratio = 2.0
+max_rows_per_class = 12000
+max_projected_stage1_hours = 10.0
+
+# Evaluation-only yardstick: public five-fold OOF of V31's native Qwen3-Embedding-8B expert on
+# the official rows (CC0). Folds inferred and scores calibrated with true prompt groups by the
+# publisher, so it is flattered. Never used for training, packaging or Kaggle.
+[proxy]
+dataset = "yuna5577/ntl-reference-lm-likelihood-features"
+version = 1
+file = "base_oof_qwen3_embedding_native.csv"
+bytes = 523107
+sha256 = "71998118b28ba91d8dae9ff05f6848488628a94783db6f0dc0b3b6b115839a6b"
+license = "CC0 1.0"
+expected_balanced_accuracy = 0.6823937360178971
+native_share = 0.40
+member_shares = [0.1, 0.2, 0.3]
 
 [kaggle]
 crj_dataset_handle = "huabi1024/ntl-q8pool-crj-v1"

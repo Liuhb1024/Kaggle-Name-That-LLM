@@ -165,6 +165,7 @@ def validate_crj(name: str, value: Any) -> None:
             "fold_sha256",
             "arms",
             "crj",
+            "proxy",
             "decision",
             "gates",
             "resources",
@@ -178,6 +179,16 @@ def validate_crj(name: str, value: Any) -> None:
             raise ContractError("invalid commit in CRJ summary")
         if any(v not in GATE_VALUES for v in value["gates"].values()):
             raise ContractError("unknown CRJ gate value")
+        proxy = value["proxy"]
+        if (
+            not isinstance(proxy, dict)
+            or not {"source", "caveat", "native_balanced_accuracy", "members"} <= set(proxy)
+            or not proxy["source"]
+            or not proxy["caveat"]
+            or not isinstance(proxy["members"], dict)
+            or not isinstance(proxy["native_balanced_accuracy"], float)
+        ):
+            raise ContractError("the native yardstick needs its source, caveat and scores")
     elif name == "crj_rules.json":
         from .crj import FORMAT
 
@@ -206,6 +217,19 @@ def crj_markdown(summary: dict[str, Any]) -> str:
         "|---|---:|",
     ]
     lines += [f"| {arm} | {v['balanced_accuracy']:.5f} |" for arm, v in summary["arms"].items()]
+    proxy = summary["proxy"]
+    lines += [
+        "",
+        "## Native composite (evaluation only)",
+        "",
+        f"Source: {proxy['source']}. Caveat: {proxy['caveat']}.",
+        "",
+        f"- native expert alone: {proxy['native_balanced_accuracy']:.5f}",
+    ]
+    lines += [
+        f"- native composite with {arm}: {v['composite_balanced_accuracy']:.5f}"
+        for arm, v in proxy["members"].items()
+    ]
     lines += ["", "## Gates", ""]
     lines += [f"- {gate}: {status}" for gate, status in summary["gates"].items()]
     lines += ["", f"Decision: {summary['decision']}", ""]

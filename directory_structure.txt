@@ -96,6 +96,7 @@ src/ntl_member/crj_stages.py
 src/ntl_member/extra_sources.py
 src/ntl_member/features.py
 src/ntl_member/metrics.py
+src/ntl_member/native_proxy.py
 src/ntl_member/package.py
 src/ntl_member/pipeline.py
 src/ntl_member/plan.py
@@ -125,6 +126,7 @@ tests/test_member_pipeline.py
 tests/test_member_pool.py
 tests/test_member_sources.py
 tests/test_member_training.py
+tests/test_native_proxy.py
 tests/test_notebook.py
 tests/test_repository_guard.py
 tests/test_safety.py
