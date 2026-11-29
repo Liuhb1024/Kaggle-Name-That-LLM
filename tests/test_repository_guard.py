@@ -78,3 +78,19 @@ def test_other_json_report_checks_recursive_fields_and_paths(guard):
     path.write_text('{"nested":[{"prompt_id":"private"}],"work":"/home/fixture"}')
     with pytest.raises(SystemExit, match="public report"):
         guard.main()
+
+
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        ("net_new.json", '{"rows_by_class": {}}'),
+        ("candidates.json", '{"owner/x": {"text": "leaked passage"}}'),
+        ("notes.txt", "free text"),
+    ],
+)
+def test_opus085_public_directories_refuse_unchecked_content(guard, name, content):
+    report = guard.ROOT / "reports/opus085-data-audit"
+    report.mkdir(parents=True)
+    (report / name).write_text(content)
+    with pytest.raises(SystemExit, match="Invalid public report|Private field"):
+        guard.main()

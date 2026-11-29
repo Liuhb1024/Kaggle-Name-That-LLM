@@ -1,0 +1,2408 @@
+{
+  "aiagencynet/ai-answer-visibility": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-25",
+    "total_bytes": 554617,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "aikhmelnytskyy/ntl-cl-w": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-26",
+    "total_bytes": 7037208596,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "aiovisibilityhub/simply-construction-ai-schemas": {
+    "version": 3,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-24",
+    "total_bytes": 3524747,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "akibshaikh07/nvidia-gpu-demand-and-customer-churn-synthetic": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-27",
+    "total_bytes": 1899026,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "akvachov/ntl-e076-bin": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "MIT",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 36915836,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "alexahern/ntl-modernbert-base-assets": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 556209668,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "alexahern/ntl-modernbert-large-merged": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 1468947694,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "alexahern/ntl-modernbert-large-v16full-merged": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 1468901470,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "anderson38/docker-hub-popular-container-images": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-26",
+    "total_bytes": 305379,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "anilmittal/ntl-clean-master-pool": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-26",
+    "total_bytes": 81523100,
+    "category": "labeled_text",
+    "decision": "audit",
+    "reason": "repackaged_lineage",
+    "provenance": {
+      "version": 2,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "license": "CC0: Public Domain",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/anilmittal/ntl-clean-master-pool/versions/2",
+      "files": {
+        "clean_master_pool_v2.parquet": {
+          "bytes": 81523100,
+          "sha256": "a10b370432818b0cd59f64c82806b228426feb6142b4c3c337bf10f63a75bea9"
+        }
+      },
+      "lineage": [
+        "crtproduction/name-that-llm-open-pool",
+        "prvsiyan/prvsiyans-extended-name-that-llm-dataset"
+      ],
+      "prompt_source": "upstream_sources",
+      "rows": 166346,
+      "passed_rules": 0,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "<unrecorded> -> <unrecorded>": 166346
+      },
+      "providers": {
+        "<unrecorded>": 166346
+      },
+      "routes": {
+        "<unrecorded>": 166346
+      },
+      "generation_dates": {
+        "min": null,
+        "max": null,
+        "row_dated_fraction": 0.0
+      },
+      "tiers_passed": {},
+      "rule_counts": {
+        "duplicate_d0": 133311,
+        "inherits_d0:F7": 19904,
+        "lineage_audited_original": 9863,
+        "inherits_d0:F5": 2174,
+        "inherits_d0:F4": 685,
+        "inherits_d0:F3": 200,
+        "lineage_unverified": 179,
+        "inherits_d0:F6": 28,
+        "inherits_d0:F8_F9_F10_F12": 2
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "anilmittal/ntl-deberta-frozen-gemini-features": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-16",
+    "total_bytes": 1194435355,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "ankiteshtiwari/ntl-block-spec-v1": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 657950,
+    "category": "labeled_text",
+    "decision": "exclude",
+    "reason": "exact_gens_lineage_covered_by_v2_v3_audit"
+  },
+  "ankiteshtiwari/ntl-blocks-v1": {
+    "version": 3,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 570509,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "ankiteshtiwari/ntl-exact-corpus-v1": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-21",
+    "total_bytes": 12966447,
+    "category": "labeled_text",
+    "decision": "exclude",
+    "reason": "exact_gens_lineage_covered_by_v2_v3_audit"
+  },
+  "ankiteshtiwari/ntl-exact-corpus-v2": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 3388608,
+    "category": "labeled_text",
+    "decision": "audit",
+    "reason": "repackaged_lineage",
+    "provenance": {
+      "version": 2,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "license": "CC0: Public Domain",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/ankiteshtiwari/ntl-exact-corpus-v2/versions/2",
+      "files": {
+        "exact_corpus.csv": {
+          "bytes": 3388608,
+          "sha256": "a3fe9f9f2e5d326108b3b1cf1798aae636dded0f8f372551e8a5eebff9e2e6c8"
+        }
+      },
+      "lineage": [
+        "elliotthankinson/ntl-exact-gens-v3",
+        "elliotthankinson/ntl-tells-v4"
+      ],
+      "prompt_source": "upstream_sources",
+      "rows": 5358,
+      "passed_rules": 0,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "<unrecorded> -> <unrecorded>": 5358
+      },
+      "providers": {
+        "<unrecorded>": 5358
+      },
+      "routes": {
+        "<unrecorded>": 5358
+      },
+      "generation_dates": {
+        "min": null,
+        "max": null,
+        "row_dated_fraction": 0.0
+      },
+      "tiers_passed": {},
+      "rule_counts": {
+        "inherits_d0:F7": 3567,
+        "duplicate_d0": 1005,
+        "inherits_d0:F6": 592,
+        "lineage_excluded": 103,
+        "lineage_unverified": 76,
+        "inherits_d0:F3": 15
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "ankiteshtiwari/ntl-exact-corpus-v3": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 12685747,
+    "category": "labeled_text",
+    "decision": "audit",
+    "reason": "repackaged_lineage",
+    "provenance": {
+      "version": 1,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "license": "CC0: Public Domain",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/ankiteshtiwari/ntl-exact-corpus-v3/versions/1",
+      "files": {
+        "exact_corpus.csv": {
+          "bytes": 12685747,
+          "sha256": "5a60017dc2e3d4a153fb1455479a9a4734366169db1140d5a046557a04f96a65"
+        }
+      },
+      "lineage": [
+        "elliotthankinson/ntl-exact-gens-v3",
+        "elliotthankinson/ntl-tells-v4"
+      ],
+      "prompt_source": "upstream_sources",
+      "rows": 17009,
+      "passed_rules": 0,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "<unrecorded> -> <unrecorded>": 17009
+      },
+      "providers": {
+        "<unrecorded>": 17009
+      },
+      "routes": {
+        "<unrecorded>": 17009
+      },
+      "generation_dates": {
+        "min": null,
+        "max": null,
+        "row_dated_fraction": 0.0
+      },
+      "tiers_passed": {},
+      "rule_counts": {
+        "inherits_d0:F7": 9367,
+        "inherits_d0:F6": 3501,
+        "duplicate_d0": 3327,
+        "lineage_unverified": 394,
+        "lineage_excluded": 379,
+        "inherits_d0:F3": 41
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "ankiteshtiwari/ntl-exact-extra-v1": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-21",
+    "total_bytes": 12898314,
+    "category": "labeled_text",
+    "decision": "audit",
+    "reason": "repackaged_lineage",
+    "provenance": {
+      "version": 1,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "license": "CC0: Public Domain",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/ankiteshtiwari/ntl-exact-extra-v1/versions/1",
+      "files": {
+        "ntl_exact_extra.csv": {
+          "bytes": 12898314,
+          "sha256": "e3dcac8acec077d899d0b3b5fd6df23da882ec28c6daf5e48d4eb876b52cd372"
+        }
+      },
+      "lineage": [
+        "elliotthankinson/ntl-exact-gens-v3",
+        "elliotthankinson/ntl-tells-v4"
+      ],
+      "prompt_source": "upstream_sources",
+      "rows": 17419,
+      "passed_rules": 0,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "<unrecorded> -> <unrecorded>": 17419
+      },
+      "providers": {
+        "<unrecorded>": 17419
+      },
+      "routes": {
+        "<unrecorded>": 17419
+      },
+      "generation_dates": {
+        "min": null,
+        "max": null,
+        "row_dated_fraction": 0.0
+      },
+      "tiers_passed": {},
+      "rule_counts": {
+        "inherits_d0:F7": 9444,
+        "duplicate_d0": 3605,
+        "inherits_d0:F6": 3501,
+        "lineage_unverified": 440,
+        "lineage_excluded": 388,
+        "inherits_d0:F3": 41
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "antriksht/llm-api-pricing": {
+    "version": 46,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 36739,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "bartlomiejkoptyra/ntl-glm53-quant": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-19",
+    "total_bytes": 162523098606,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "beroli/ntl-benchmark-c1-generated-panels": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 125503,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "beroli/ntl-benchmark-c2-generated-panels": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 181670,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "bizziberri/russian-grocery-categories-to-usda-nutrients": {
+    "version": 3,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 125289,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "c0nn1e/ntl-modernbert-large-two-stage": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Apache 2.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-25",
+    "total_bytes": 1585587206,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "calvin20001/tca-004-real-human-conversations": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-27",
+    "total_bytes": 534878528,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "carsonrodrigues/kaggle-medal-line-tracker": {
+    "version": 16,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-29",
+    "total_bytes": 5812417,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "cleanyield/weekly-tech-hiring-index": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-24",
+    "total_bytes": 50956,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "clustifier/ntl-v21-8depth-readouts": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 67675812,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "coltondowning/llm-stylometric-signatures": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-20",
+    "total_bytes": 32380,
+    "category": "model_or_weights",
+    "decision": "not_text",
+    "reason": "aggregate_features"
+  },
+  "coltondowning/ntl-panel-completion": {
+    "version": 7,
+    "pinned_version": 7,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-24",
+    "total_bytes": 2636801,
+    "category": "model_or_weights",
+    "decision": "audit",
+    "reason": "candidate_text",
+    "provenance": {
+      "version": 7,
+      "decision": "audit",
+      "reason": "candidate_text",
+      "license": "CC0: Public Domain",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/coltondowning/ntl-panel-completion/versions/7",
+      "files": {
+        "README.md": {
+          "bytes": 11231,
+          "sha256": "b33feda363292f3155624c5badf5371a0b7f3c4c81e39893ba8e793f42813c11"
+        },
+        "ntl_panel_completion.csv": {
+          "bytes": 2603422,
+          "sha256": "3daaf91213914f3450c24d3c5deb4288e50e6982245439ae40724753c12133c4"
+        },
+        "spend.csv": {
+          "bytes": 129,
+          "sha256": "9920ce18d83a40cdbbfe11909db23ba3f0c5703022325f681cc445e78b28a303"
+        }
+      },
+      "lineage": [],
+      "prompt_source": "open_pool_v16_recovered_prompts_with_word_count_suffix",
+      "rows": 1745,
+      "passed_rules": 430,
+      "accepted_rows": 430,
+      "requested_to_served": {
+        "google/gemini-3.7-flash -> google/gemini-3.7-flash": 1134,
+        "qwen/qwen3.8-max-0902 -> qwen/qwen3.8-max-0902": 611
+      },
+      "providers": {
+        "Google": 1134,
+        "Alibaba": 611
+      },
+      "routes": {
+        "openrouter": 1745
+      },
+      "generation_dates": {
+        "min": "2026-11-23",
+        "max": "2026-11-23",
+        "row_dated_fraction": 1.0
+      },
+      "tiers_passed": {
+        "B": 430
+      },
+      "rule_counts": {
+        "F3": 1077,
+        "passed_rules": 430,
+        "F5": 238
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "coltondowning/ntl-panel-completion-targets": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 493009,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "generation_targets_without_passages"
+  },
+  "crtproduction/name-that-llm-open-pool": {
+    "version": 19,
+    "pinned_version": 19,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-25",
+    "total_bytes": 135402415,
+    "category": "labeled_text",
+    "decision": "exclude",
+    "reason": "locked_a1_source"
+  },
+  "danilaswag/ntl-bullshitbench-v2-stress": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "MIT",
+    "license_allowed": false,
+    "last_updated": "2026-11-19",
+    "total_bytes": 185657,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "dariushafshar/kaggle-board-snapshots-santa-quantum-ntl-ptcg": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-26",
+    "total_bytes": 347765,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "dhananjayk2609/notable-ai-models-compute-parameters-cost": {
+    "version": 5,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-24",
+    "total_bytes": 525865,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "dnghoic/ntl-clean-prefit-bundle-v1": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-26",
+    "total_bytes": 118529157,
+    "category": "unknown",
+    "decision": "not_text",
+    "reason": "pickled_models_and_oof_arrays"
+  },
+  "dnghoic/ntl-fulldepth-5fold-v2": {
+    "version": 3,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 3514754212,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "dnghoic/ntl-gpu-accel-wheels": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 857517,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "dnghoic/ntl-q14-warm-ctr-v1-folds": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-26",
+    "total_bytes": 612225838,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "elliotthankinson/ntl-tells-v4": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-17",
+    "total_bytes": 21358424,
+    "category": "labeled_text",
+    "decision": "exclude",
+    "reason": "a1_source_pinned_through_open_pool"
+  },
+  "fatihtahta0/github-llm-repositories-sample": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 36223,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "gengsr/ntl-k2hd-tfidf-asset": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-25",
+    "total_bytes": 41533954,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "giaminhh344/qwen3-32b-preservation-mirror": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Apache 2.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 52226100774,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "gougou1/ntl-9bop10k-adapters": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 1832946020,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "gougou1/ntl-gemma4-12b-base": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-16",
+    "total_bytes": 19026581757,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "guntumadugumukesh/ntl-srcgen8b-lora": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 161864382,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "happinessjo/ntl-gemini-aux-ckpt961": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-17",
+    "total_bytes": 60318070,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "happinessjo/ntl-stage1-adapter-public": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-17",
+    "total_bytes": 39237331,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "jingjiehuang88/ntllm-wave7-a100-multidepth": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Apache 2.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-19",
+    "total_bytes": 758990541,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "justiniswara/ntllm-v6-8b-stage1": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-25",
+    "total_bytes": 13053162410,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "justiniswara/ntllm-v6-artifacts": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 103838664,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "justiniswara/ntllm-v6-stage2-adapter": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 164382447,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-deberta-lora-fixed-full": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-28",
+    "total_bytes": 1118001810,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-deberta-v2-xlarge-hf": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-24",
+    "total_bytes": 1640469249,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-deberta-v3-large-hf-full": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-24",
+    "total_bytes": 807034330,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-deberta-v3-large-lora-ep0": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-28",
+    "total_bytes": 7667994,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-deberta-v3-large-lora-ep1": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-28",
+    "total_bytes": 7666799,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-encoders-large-bundle": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-24",
+    "total_bytes": 1686624518,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-lora-extrap15": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-29",
+    "total_bytes": 1117988908,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-lora-extrap15c": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-29",
+    "total_bytes": 1117988811,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-lora-extrap20c": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-29",
+    "total_bytes": 1117972115,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-lora-selective-q17v12": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-29",
+    "total_bytes": 1117991410,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-modernbert-mini-ft": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 258431476,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "k1y0sh1/ntl-modernbert-mini-hf": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 258569668,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-modernbert-pool-ft-1e4-ep1": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 602076033,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-modernbert-pool-ft-1e4-ep2": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 602076033,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-modernbert-pool-ft-1e4-ep3": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 602076033,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-modernbert-pool-ft-mask": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 602075970,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "k1y0sh1/ntl-modernbert-pool-ft-stoch": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 602075990,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "kilupy/ntl-q24-blocks-1": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 142675111400,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "kilupy/ntl-q24-blocks-2": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 148515674397,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "kilupy/ntl-q24-blocks-3": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 151804232804,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "kilupy/ntl-q24-blocks-4": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 128556469022,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "kuongan/ntl-bin-kimi": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 62965873,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "lightningv08/ntl-olmo2-native24-final-inference-assets": {
+    "version": 23,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 91109765827,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "lilambd/world-ai-signals": {
+    "version": 19,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 5627863,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "linxinshihuang/ml-audit-workflow-chains": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-24",
+    "total_bytes": 68556,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "liuyihuileo/ntl-qwen8-external-oof-inputs": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 42972759,
+    "category": "features_or_oof",
+    "decision": "not_text",
+    "reason": "adapter_and_oof_arrays"
+  },
+  "liuzt123/ntllm-c-lrgrp": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 1311771488,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "liuzt123/ntllm-c-seed43": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 1314395346,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "liuzt123/ntllm-c-seed44": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-27",
+    "total_bytes": 1314614228,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "liyansen/ntl-track1-v27-twin-head-expert": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 26906,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "liyansen/ntl-track1-v28-pngy-expert": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 11106,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "lumibee/ntl-prefixb-full-115": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-24",
+    "total_bytes": 2737537,
+    "category": "unknown",
+    "decision": "not_text",
+    "reason": "features_of_official_text"
+  },
+  "markbarney/ntl-matched-passages-five-models-1k": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-26",
+    "total_bytes": 5297977,
+    "category": "labeled_text",
+    "decision": "quarantine",
+    "reason": "license_other_provider_terms",
+    "provenance": {
+      "version": 2,
+      "decision": "quarantine",
+      "reason": "license_other_provider_terms",
+      "license": "Other (specified in description)",
+      "license_allowed": false,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/markbarney/ntl-matched-passages-five-models-1k/versions/2",
+      "files": {
+        "README.md": {
+          "bytes": 3228,
+          "sha256": "f93eee0d86e1692dc40f4b5b5ce1b9114031e263a8c29832e2f43ae2a5ab1e74"
+        },
+        "passages.csv": {
+          "bytes": 5294749,
+          "sha256": "b581463c90354a57e693f8c7066a8fdd9b12b7cadcab9a9466b1e85c370ea86b"
+        }
+      },
+      "lineage": [],
+      "prompt_source": "open_pool_prompt_canon",
+      "rows": 4964,
+      "passed_rules": 3959,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "google/gemini-3.7-flash -> google/gemini-3.7-flash": 999,
+        "qwen/qwen3.8-max-0902 -> qwen/qwen3.8-max-0902": 999,
+        "z-ai/glm-5.3 -> z-ai/glm-5.3": 998,
+        "moonshotai/kimi-k3 -> moonshotai/kimi-k3": 989,
+        "z-ai/glm-5.3-flash -> z-ai/glm-5.3-flash": 979
+      },
+      "providers": {
+        "Z.AI": 1977,
+        "Google": 999,
+        "Alibaba": 999,
+        "Moonshot AI": 989
+      },
+      "routes": {
+        "openrouter": 3965,
+        "vertex": 999
+      },
+      "generation_dates": {
+        "min": "2026-11-25",
+        "max": "2026-11-26",
+        "row_dated_fraction": 1.0
+      },
+      "tiers_passed": {
+        "B": 3959
+      },
+      "rule_counts": {
+        "passed_rules": 3959,
+        "F5": 999,
+        "F2": 3,
+        "F3": 2,
+        "near_duplicate_d0": 1
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "markbarney/ntl-matched-passages-four-models": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 561966,
+    "category": "labeled_text",
+    "decision": "quarantine",
+    "reason": "license_other_provider_terms;official_prompt_variants",
+    "provenance": {
+      "version": 2,
+      "decision": "quarantine",
+      "reason": "license_other_provider_terms;official_prompt_variants",
+      "license": "Other (specified in description)",
+      "license_allowed": false,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/markbarney/ntl-matched-passages-four-models/versions/2",
+      "files": {
+        "README.md": {
+          "bytes": 2367,
+          "sha256": "6314588a8b602c3044038664caeff0fd3d2209d2974d5fabede5d71999ee7cdb"
+        },
+        "passages.csv": {
+          "bytes": 559599,
+          "sha256": "d897ea09a9fc7f4a36ccdc9b179fb32de61305f0badd9bf2c145e7eda898cf91"
+        }
+      },
+      "lineage": [],
+      "prompt_source": "reconstructed_competition_prompts",
+      "rows": 597,
+      "passed_rules": 0,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "google/gemini-3.8-flash -> google/gemini-3.8-flash": 150,
+        "google/gemini-3.7-flash -> google/gemini-3.7-flash": 149,
+        "moonshotai/kimi-k3 -> moonshotai/kimi-k3": 149,
+        "qwen/qwen3.8-max-0902 -> qwen/qwen3.8-max-0902": 149
+      },
+      "providers": {
+        "Google": 299,
+        "Moonshot AI": 149,
+        "Alibaba": 149
+      },
+      "routes": {
+        "vertex": 299,
+        "openrouter": 298
+      },
+      "generation_dates": {
+        "min": "2026-11-12",
+        "max": "2026-11-13",
+        "row_dated_fraction": 1.0
+      },
+      "tiers_passed": {},
+      "rule_counts": {
+        "official_prompt_variant": 597
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "marumarukun/ntl-oof-mizuta": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-27",
+    "total_bytes": 27830,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "marumarukun/ntl-oof-ueda": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-29",
+    "total_bytes": 11862918,
+    "category": "features_or_oof",
+    "decision": "exclude",
+    "reason": "license_unknown_oof_predictions"
+  },
+  "marumarukun/ntl-oof-yokoyama": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-27",
+    "total_bytes": 27832,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "matterhorn3838/name-that-llm-metadata": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Apache 2.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 3335195438,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "msamarth2882/ntl-set-1001": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-22",
+    "total_bytes": 213384554,
+    "category": "unknown",
+    "decision": "exclude",
+    "reason": "license_unknown"
+  },
+  "mugundhany/ntl-segrun-bin-mirror": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-27",
+    "total_bytes": 472079412,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nameless001/name-that-llm-exp055-flash": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-24",
+    "total_bytes": 130023462196,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nameless001/name-that-llm-exp055-glm53-a": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-24",
+    "total_bytes": 145443346783,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nameless001/name-that-llm-exp055-glm53-b": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-25",
+    "total_bytes": 156350097563,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nischaydnk/ntl-9b-x4-fold1": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-16",
+    "total_bytes": 478580386,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nischaydnk/ntl-9b-x4-fold2": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-17",
+    "total_bytes": 478588925,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nischaydnk/ntl-glm-stage": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-17",
+    "total_bytes": 18069,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "nischaydnk/ntl-r2-assets": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-17",
+    "total_bytes": 12618547,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "pablodiegoo/name-that-llm-stylometric-family-audit-priors": {
+    "version": 2,
+    "pinned_version": 2,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-28",
+    "total_bytes": 678402,
+    "category": "features_or_oof",
+    "decision": "not_text",
+    "reason": "aggregate_features"
+  },
+  "patriciaryserwelch/data-digital-and-tech-framework": {
+    "version": 7,
+    "pinned_version": null,
+    "license": "Community Data License Agreement - Sharing - Version 1.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-19",
+    "total_bytes": 261875,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "protologue/protologue": {
+    "version": 7,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-27",
+    "total_bytes": 278497,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "prvsiyan/ntl-own-expert-l24-filtered-20261123": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 607072909,
+    "category": "labeled_text",
+    "decision": "not_text",
+    "reason": "model_or_weights"
+  },
+  "prvsiyan/ntl-qwen8b-comp-only-v4-folds-1122": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 562539644,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+    "version": 13,
+    "pinned_version": 13,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-11",
+    "total_bytes": 158647954,
+    "category": "unknown",
+    "decision": "audit",
+    "reason": "original_of_repackaged_rows",
+    "provenance": {
+      "version": 13,
+      "decision": "audit",
+      "reason": "original_of_repackaged_rows",
+      "license": "Attribution 4.0 International (CC BY 4.0)",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset/versions/13",
+      "files": {
+        "README.md": {
+          "bytes": 44776,
+          "sha256": "e3a0ea8699926cbb7d1bf97f36f24458c7c01c39b00c9d23c7bbbe53e00d8f57"
+        },
+        "CHANGELOG.md": {
+          "bytes": 11485,
+          "sha256": "ea0eff794ba67baccab9d72da32f349bf622a444f87662a8218458a75388e0ae"
+        },
+        "passages.csv": {
+          "bytes": 23249502,
+          "sha256": "09bc4f4e3c09f32dacee2093666327a4ffb4ae080c5a017c4c0a8c04df43ebe9"
+        },
+        "provenance_summary.json": {
+          "bytes": 23125,
+          "sha256": "a3d76b7edeb8e35ac89c754ec4bab935df668b1a6da6549075b3835be2e59f4d"
+        },
+        "label_summary.csv": {
+          "bytes": 17194,
+          "sha256": "933a4a62574cb7dcaee42bac6e29602fb217851138619fb00511374a9423a336"
+        }
+      },
+      "lineage": [],
+      "prompt_source": "author_written_prompts_new_and_new2_reconstructed_train_prompts_in_train_regen",
+      "rows": 15226,
+      "passed_rules": 6617,
+      "accepted_rows": 6617,
+      "requested_to_served": {
+        "moonshotai/kimi-k3 -> moonshotai/kimi-k3": 1047,
+        "z-ai/glm-5.3-flash -> z-ai/glm-5.3-flash": 757,
+        "claude-opus-5 -> claude-opus-5": 753,
+        "claude-sonnet-5 -> claude-sonnet-5": 753,
+        "claude-opus-4-6 -> claude-opus-4-6": 750,
+        "claude-fable-5 -> claude-fable-5": 743,
+        "z-ai/glm-5.3 -> z-ai/glm-5.3": 737,
+        "qwen/qwen3.8-max-0902 -> qwen/qwen3.8-max-0902": 728,
+        "claude-opus-4-8 -> claude-opus-4-8": 727,
+        "google/gemini-3.8-flash -> google/gemini-3.8-flash": 700,
+        "google/gemini-3.1-pro-preview -> google/gemini-3.1-pro-preview": 694,
+        "google/gemini-3.6-flash -> google/gemini-3.6-flash": 685,
+        "gemini-3.7-flash -> gemini-3.7-flash": 631,
+        "openai/gpt-5.6-sol -> openai/gpt-5.6-sol": 615,
+        "openai/gpt-5.6-luna -> openai/gpt-5.6-luna": 615,
+        "openai/gpt-5.5-2026-04-23 -> openai/gpt-5.5-2026-04-23": 615,
+        "openai/gpt-5.6-terra -> openai/gpt-5.6-terra": 615,
+        "openai/gpt-6-astra -> openai/gpt-6-astra": 615,
+        "gpt-5.6-luna -> gpt-5.6-luna": 302,
+        "gpt-5.5-2026-04-23 -> gpt-5.5-2026-04-23": 302,
+        "gpt-5.6-terra -> gpt-5.6-terra": 295,
+        "gpt-5.6-sol -> gpt-5.6-sol": 292,
+        "gpt-6-astra -> gpt-6-astra": 287,
+        "gemini-3.8-flash -> gemini-3.8-flash": 216,
+        "gemini-3.6-flash -> gemini-3.6-flash": 216,
+        "gemini-3.1-pro-preview -> gemini-3.1-pro-preview": 215,
+        "google/gemini-3.7-flash -> google/gemini-3.7-flash": 81,
+        "anthropic/claude-opus-4-6@default -> anthropic/claude-opus-4-6@default": 60,
+        "anthropic/claude-opus-4-8@default -> anthropic/claude-opus-4-8@default": 60,
+        "anthropic/claude-opus-5@default -> anthropic/claude-opus-5@default": 60,
+        "anthropic/claude-sonnet-5@default -> anthropic/claude-sonnet-5@default": 60
+      },
+      "providers": {
+        "Kaggle Model Proxy (backend not exposed)": 5050,
+        "Anthropic (first-party API)": 3726,
+        "Z.AI": 1494,
+        "OpenAI (first-party API)": 1478,
+        "Alibaba": 1359,
+        "Google Vertex AI express mode (google-genai SDK, first-party)": 1278,
+        "Moonshot AI": 416,
+        "Google AI Studio": 344,
+        "Google": 81
+      },
+      "routes": {
+        "kaggle_proxy": 5050,
+        "anthropic": 3726,
+        "openrouter": 3694,
+        "openai": 1478,
+        "vertex": 1278
+      },
+      "generation_dates": {
+        "min": "2026-10-16",
+        "max": "2026-11-11",
+        "row_dated_fraction": 1.0
+      },
+      "tiers_passed": {
+        "A": 3455,
+        "B": 3162
+      },
+      "rule_counts": {
+        "passed_rules": 6617,
+        "official_prompt_variant": 4426,
+        "F3": 1520,
+        "kb_proxy_after_ruling": 952,
+        "F6": 725,
+        "duplicate_d0": 702,
+        "inherits_d0:F5": 266,
+        "F2": 17,
+        "inherits_d0:F3": 1
+      },
+      "kb_proxy_passed": 1579,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "rajandasguptaml/ai-research-dataset-directory": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 28054,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "rajandasguptaml/hi-reaso-hindi-numerical-reasoning-benchmark": {
+    "version": 3,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 579471,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "rajandasguptaml/human-ai-interaction-research-2015-2026-openalex": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 7859683,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "rameshln/ntl-base-mistral7b-v03": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Apache 2.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-20",
+    "total_bytes": 11219285346,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "rayanbabur/ntl-curated-pool": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-20",
+    "total_bytes": 27244483,
+    "category": "labeled_text",
+    "decision": "exclude",
+    "reason": "license_unknown"
+  },
+  "saakethrkesireddy/reddit-resumes-corpus": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "MIT",
+    "license_allowed": false,
+    "last_updated": "2026-11-27",
+    "total_bytes": 2939128,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "sadamtorres/nam-that-llm-artifacts": {
+    "version": 13,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-23",
+    "total_bytes": 1965080173,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "soniciumquantumlab/function-calling-email-drafting": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8550683,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-event-ticketing": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8551363,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-fitness-tracker": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8588724,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-flights": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 10659753,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-food-delivery": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8601174,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-grocery-delivery": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8561432,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-gym-membership": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8561971,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-hotel-booking": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8554536,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-house-cleaning": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8763128,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-insurance-claim": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8622030,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-job-application": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8571218,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-laundry-service": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8635403,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-library-book": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8756618,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-loan-application": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8559831,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-meal-planning": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8569545,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-messaging": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 6542281,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-movie-tickets": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8534485,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-music-playlist": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8555833,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-news-subscription": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8626369,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-note-taking": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8454827,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-package-delivery": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8555223,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-parking-reservation": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8593844,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-pet-grooming": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8652653,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-pharmacy-order": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8576949,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-real-estate": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8607677,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-ride-hailing": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8465354,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-salon-appointment": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8624740,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-smarthome": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 5895480,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-social-media-post": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8625331,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-stock-trading": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8628441,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-subscription-service": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8607576,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-support-ticket": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8584974,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-task-management": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8486834,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-train-booking": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8573483,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-translation-service": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8694403,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-tutoring-session": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8614140,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-utility-bill": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8660052,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-video-queue": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8704411,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "soniciumquantumlab/function-calling-vpn-service": {
+    "version": 4,
+    "pinned_version": null,
+    "license": "CC BY-NC-SA 4.0",
+    "license_allowed": false,
+    "last_updated": "2026-11-18",
+    "total_bytes": 8488070,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "stephanyalveseng/aeroquote-synthetic-rfq-quotes": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-21",
+    "total_bytes": 11837,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "tadeuhayashida/ntl-gen003-claude-panel": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-22",
+    "total_bytes": 3040121,
+    "category": "labeled_text",
+    "decision": "exclude",
+    "reason": "a1_source_pinned_through_open_pool"
+  },
+  "takoihiraokazu/ntl-moonlight-16b-a3b-instruct": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-28",
+    "total_bytes": 25395692006,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "tamerlanomralinov/ntl-prefixb-full-115": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-25",
+    "total_bytes": 1746402,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "tamerlanomralinov/ntl-prefixb-full-115-mirror": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-25",
+    "total_bytes": 1746779,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "teddybrown414/glm53-user-prefix-likelihood-ntl-train": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 14173057,
+    "category": "features_or_oof",
+    "decision": "not_text",
+    "reason": "features_of_official_text"
+  },
+  "teddybrown414/kimi-k3-likelihood-name-that-llm": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-23",
+    "total_bytes": 4002522,
+    "category": "features_or_oof",
+    "decision": "not_text",
+    "reason": "features_of_official_text"
+  },
+  "tensura911/ntl-v101-tpu-data": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-27",
+    "total_bytes": 70074873,
+    "category": "unknown",
+    "decision": "audit",
+    "reason": "repackaged_lineage",
+    "provenance": {
+      "version": 1,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "license": "CC0: Public Domain",
+      "license_allowed": true,
+      "public": true,
+      "attribution": "https://www.kaggle.com/datasets/tensura911/ntl-v101-tpu-data/versions/1",
+      "files": {
+        "clean_open_pool.parquet": {
+          "bytes": 70074873,
+          "sha256": "b1db68f6260c39ae99524f4f2242d5dc8ad282d35138a48336471a0cf5affa6b"
+        }
+      },
+      "lineage": [
+        "crtproduction/name-that-llm-open-pool"
+      ],
+      "prompt_source": "upstream_sources",
+      "rows": 215809,
+      "passed_rules": 0,
+      "accepted_rows": 0,
+      "requested_to_served": {
+        "<unrecorded> -> <unrecorded>": 215809
+      },
+      "providers": {
+        "<unrecorded>": 215809
+      },
+      "routes": {
+        "<unrecorded>": 215809
+      },
+      "generation_dates": {
+        "min": null,
+        "max": null,
+        "row_dated_fraction": 0.0
+      },
+      "tiers_passed": {},
+      "rule_counts": {
+        "duplicate_d0": 173913,
+        "inherits_d0:F7": 27104,
+        "inherits_d0:F6": 7821,
+        "inherits_d0:F5": 4443,
+        "inherits_d0:F4": 2254,
+        "inherits_d0:F3": 270,
+        "inherits_d0:F8_F9_F10_F12": 4
+      },
+      "kb_proxy_passed": 0,
+      "kb_proxy_after_ruling_passed": 0
+    }
+  },
+  "ti25062005/ntl-e21-qwen-qlora-offline-wheels": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-20",
+    "total_bytes": 42583836,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "tonypeter25/ntl-e21a-deberta-v3-large-embeddings-r4": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-19",
+    "total_bytes": 41144753,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "tonypeter25/ntl-e22a-deberta-v3-large-official-embeddings-r4": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-20",
+    "total_bytes": 41144850,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "tonypeter25/ntl-e23a-qwen3-14b-frozen-embeddings-r4": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Unknown",
+    "license_allowed": false,
+    "last_updated": "2026-11-21",
+    "total_bytes": 205864206,
+    "category": "features_or_oof",
+    "decision": "skip",
+    "reason": "features_or_oof"
+  },
+  "wajawaja/deberta-v3-name-that-llm-ds": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-18",
+    "total_bytes": 212629,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  },
+  "wenimohamed/name-that-llm-stylometry-features-v1": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-19",
+    "total_bytes": 1131479,
+    "category": "features_or_oof",
+    "decision": "not_text",
+    "reason": "aggregate_features"
+  },
+  "winnerwin2/nanobook-ai-cost-studies": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "last_updated": "2026-11-27",
+    "total_bytes": 23268,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "xerneas/kimik3-q1-ntl-segs-a": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 157007376865,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "xerneas/kimik3-q1-ntl-segs-b": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 159734285974,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "xerneas/kimik3-q1-ntl-segs-c": {
+    "version": 1,
+    "pinned_version": null,
+    "license": "Other (specified in description)",
+    "license_allowed": false,
+    "last_updated": "2026-11-16",
+    "total_bytes": 145789103868,
+    "category": "model_or_weights",
+    "decision": "skip",
+    "reason": "model_or_weights"
+  },
+  "yuna5577/ntl-reference-lm-likelihood-features": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-27",
+    "total_bytes": 7726493,
+    "category": "features_or_oof",
+    "decision": "not_text",
+    "reason": "features_of_official_text"
+  },
+  "zaherelsiddik/planb-deep-value": {
+    "version": 21,
+    "pinned_version": null,
+    "license": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+    "license_allowed": false,
+    "last_updated": "2026-11-28",
+    "total_bytes": 1101174,
+    "category": "unrelated",
+    "decision": "skip",
+    "reason": "unrelated"
+  },
+  "zhangyiji/ntl-train-as-test-2699": {
+    "version": 1,
+    "pinned_version": 1,
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "last_updated": "2026-11-25",
+    "total_bytes": 2088122,
+    "category": "competition_copy",
+    "decision": "exclude",
+    "reason": "competition_data_copy"
+  },
+  "zhurikhoivan/ntllm-assets": {
+    "version": 2,
+    "pinned_version": null,
+    "license": "CC BY-SA 4.0",
+    "license_allowed": true,
+    "last_updated": "2026-11-18",
+    "total_bytes": 1003043601,
+    "category": "unknown",
+    "decision": "skip",
+    "reason": "unknown"
+  }
+}

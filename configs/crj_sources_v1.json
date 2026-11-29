@@ -1,0 +1,415 @@
+{
+  "format": "ntl-extra-sources-v1",
+  "audited_on": "2026-11-29",
+  "search": {
+    "queries": [
+      "name that llm",
+      "ntl"
+    ],
+    "pages": 5
+  },
+  "sources": {
+    "anilmittal/ntl-clean-master-pool": {
+      "version": 2,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "adapter": "repackaged_pool",
+      "files": {
+        "clean_master_pool_v2.parquet": {
+          "bytes": 81523100,
+          "sha256": "a10b370432818b0cd59f64c82806b228426feb6142b4c3c337bf10f63a75bea9"
+        }
+      },
+      "tables": [
+        "clean_master_pool_v2.parquet"
+      ],
+      "lineage": [
+        "crtproduction/name-that-llm-open-pool",
+        "prvsiyan/prvsiyans-extended-name-that-llm-dataset"
+      ],
+      "prompt_source": "upstream_sources",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "CC0 label on a repackage of CC BY-SA and CC BY rows; rows keep the license of their original source."
+    },
+    "ankiteshtiwari/ntl-block-spec-v1": {
+      "version": 2,
+      "decision": "exclude",
+      "reason": "exact_gens_lineage_covered_by_v2_v3_audit"
+    },
+    "ankiteshtiwari/ntl-exact-corpus-v1": {
+      "version": 1,
+      "decision": "exclude",
+      "reason": "exact_gens_lineage_covered_by_v2_v3_audit"
+    },
+    "ankiteshtiwari/ntl-exact-corpus-v2": {
+      "version": 2,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "adapter": "exact_corpus",
+      "files": {
+        "exact_corpus.csv": {
+          "bytes": 3388608,
+          "sha256": "a3fe9f9f2e5d326108b3b1cf1798aae636dded0f8f372551e8a5eebff9e2e6c8"
+        }
+      },
+      "tables": [
+        "exact_corpus.csv"
+      ],
+      "lineage": [
+        "elliotthankinson/ntl-exact-gens-v3",
+        "elliotthankinson/ntl-tells-v4"
+      ],
+      "prompt_source": "upstream_sources",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "Rebuild of exact-gens-v3 (excluded in A1 for a rewrite turn) and tells-v4. Row lineage decides; repackaging cannot clear an upstream exclusion."
+    },
+    "ankiteshtiwari/ntl-exact-corpus-v3": {
+      "version": 1,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "adapter": "exact_corpus",
+      "files": {
+        "exact_corpus.csv": {
+          "bytes": 12685747,
+          "sha256": "5a60017dc2e3d4a153fb1455479a9a4734366169db1140d5a046557a04f96a65"
+        }
+      },
+      "tables": [
+        "exact_corpus.csv"
+      ],
+      "lineage": [
+        "elliotthankinson/ntl-exact-gens-v3",
+        "elliotthankinson/ntl-tells-v4"
+      ],
+      "prompt_source": "upstream_sources",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "Rebuild of exact-gens-v3 (excluded in A1 for a rewrite turn) and tells-v4. Row lineage decides; repackaging cannot clear an upstream exclusion."
+    },
+    "ankiteshtiwari/ntl-exact-extra-v1": {
+      "version": 1,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "adapter": "exact_corpus",
+      "files": {
+        "ntl_exact_extra.csv": {
+          "bytes": 12898314,
+          "sha256": "e3dcac8acec077d899d0b3b5fd6df23da882ec28c6daf5e48d4eb876b52cd372"
+        }
+      },
+      "tables": [
+        "ntl_exact_extra.csv"
+      ],
+      "lineage": [
+        "elliotthankinson/ntl-exact-gens-v3",
+        "elliotthankinson/ntl-tells-v4"
+      ],
+      "prompt_source": "upstream_sources",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "Rebuild of exact-gens-v3 (excluded in A1 for a rewrite turn) and tells-v4. Row lineage decides; repackaging cannot clear an upstream exclusion."
+    },
+    "c0nn1e/ntl-modernbert-large-two-stage": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "coltondowning/llm-stylometric-signatures": {
+      "version": 2,
+      "decision": "not_text",
+      "reason": "aggregate_features"
+    },
+    "coltondowning/ntl-panel-completion": {
+      "version": 7,
+      "decision": "audit",
+      "reason": "candidate_text",
+      "adapter": "panel_completion",
+      "files": {
+        "README.md": {
+          "bytes": 11231,
+          "sha256": "b33feda363292f3155624c5badf5371a0b7f3c4c81e39893ba8e793f42813c11"
+        },
+        "ntl_panel_completion.csv": {
+          "bytes": 2603422,
+          "sha256": "3daaf91213914f3450c24d3c5deb4288e50e6982245439ae40724753c12133c4"
+        },
+        "spend.csv": {
+          "bytes": 129,
+          "sha256": "9920ce18d83a40cdbbfe11909db23ba3f0c5703022325f681cc445e78b28a303"
+        }
+      },
+      "tables": [
+        "ntl_panel_completion.csv"
+      ],
+      "lineage": [],
+      "prompt_source": "open_pool_v16_recovered_prompts_with_word_count_suffix",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "OpenRouter, first-party provider pinned, fallbacks off; served id recorded per row, 0 mismatches. Generated 2026-11-23. Card reports em dash in 70% (gemini-3.7) and 68% (qwen) of rows. match_weight and style_score are fitted on train.csv and are never read."
+    },
+    "coltondowning/ntl-panel-completion-targets": {
+      "version": 2,
+      "decision": "not_text",
+      "reason": "generation_targets_without_passages"
+    },
+    "crtproduction/name-that-llm-open-pool": {
+      "version": 19,
+      "decision": "exclude",
+      "reason": "locked_a1_source"
+    },
+    "dnghoic/ntl-clean-prefit-bundle-v1": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "pickled_models_and_oof_arrays"
+    },
+    "elliotthankinson/ntl-tells-v4": {
+      "version": 2,
+      "decision": "exclude",
+      "reason": "a1_source_pinned_through_open_pool"
+    },
+    "gengsr/ntl-k2hd-tfidf-asset": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "gougou1/ntl-9bop10k-adapters": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "k1y0sh1/ntl-modernbert-pool-ft-1e4-ep1": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "k1y0sh1/ntl-modernbert-pool-ft-1e4-ep2": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "k1y0sh1/ntl-modernbert-pool-ft-1e4-ep3": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "k1y0sh1/ntl-modernbert-pool-ft-mask": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "k1y0sh1/ntl-modernbert-pool-ft-stoch": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "liuyihuileo/ntl-qwen8-external-oof-inputs": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "adapter_and_oof_arrays"
+    },
+    "lumibee/ntl-prefixb-full-115": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "features_of_official_text"
+    },
+    "markbarney/ntl-matched-passages-five-models-1k": {
+      "version": 2,
+      "decision": "quarantine",
+      "reason": "license_other_provider_terms",
+      "adapter": "matched_passages",
+      "files": {
+        "README.md": {
+          "bytes": 3228,
+          "sha256": "f93eee0d86e1692dc40f4b5b5ce1b9114031e263a8c29832e2f43ae2a5ab1e74"
+        },
+        "passages.csv": {
+          "bytes": 5294749,
+          "sha256": "b581463c90354a57e693f8c7066a8fdd9b12b7cadcab9a9466b1e85c370ea86b"
+        }
+      },
+      "tables": [
+        "passages.csv"
+      ],
+      "lineage": [],
+      "prompt_source": "open_pool_prompt_canon",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "License field Other: compilation CC BY 4.0 to the extent of the author's rights, generated text governed by provider terms. Counted as potential only."
+    },
+    "markbarney/ntl-matched-passages-four-models": {
+      "version": 2,
+      "decision": "quarantine",
+      "reason": "license_other_provider_terms;official_prompt_variants",
+      "adapter": "matched_passages_official_prompts",
+      "files": {
+        "README.md": {
+          "bytes": 2367,
+          "sha256": "6314588a8b602c3044038664caeff0fd3d2209d2974d5fabede5d71999ee7cdb"
+        },
+        "passages.csv": {
+          "bytes": 559599,
+          "sha256": "d897ea09a9fc7f4a36ccdc9b179fb32de61305f0badd9bf2c145e7eda898cf91"
+        }
+      },
+      "tables": [
+        "passages.csv"
+      ],
+      "lineage": [],
+      "prompt_source": "reconstructed_competition_prompts",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "Every row carries a competition prompt_id: same-prompt variants of official rows."
+    },
+    "marumarukun/ntl-oof-ueda": {
+      "version": 2,
+      "decision": "exclude",
+      "reason": "license_unknown_oof_predictions"
+    },
+    "msamarth2882/ntl-set-1001": {
+      "version": 1,
+      "decision": "exclude",
+      "reason": "license_unknown"
+    },
+    "pablodiegoo/name-that-llm-stylometric-family-audit-priors": {
+      "version": 2,
+      "decision": "not_text",
+      "reason": "aggregate_features"
+    },
+    "prvsiyan/ntl-own-expert-l24-filtered-20261123": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "model_or_weights"
+    },
+    "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+      "version": 13,
+      "decision": "audit",
+      "reason": "original_of_repackaged_rows",
+      "adapter": "prvsiyan_extended",
+      "files": {
+        "README.md": {
+          "bytes": 44776,
+          "sha256": "e3a0ea8699926cbb7d1bf97f36f24458c7c01c39b00c9d23c7bbbe53e00d8f57"
+        },
+        "CHANGELOG.md": {
+          "bytes": 11485,
+          "sha256": "ea0eff794ba67baccab9d72da32f349bf622a444f87662a8218458a75388e0ae"
+        },
+        "passages.csv": {
+          "bytes": 23249502,
+          "sha256": "09bc4f4e3c09f32dacee2093666327a4ffb4ae080c5a017c4c0a8c04df43ebe9"
+        },
+        "provenance_summary.json": {
+          "bytes": 23125,
+          "sha256": "a3d76b7edeb8e35ac89c754ec4bab935df668b1a6da6549075b3835be2e59f4d"
+        },
+        "label_summary.csv": {
+          "bytes": 17194,
+          "sha256": "933a4a62574cb7dcaee42bac6e29602fb217851138619fb00511374a9423a336"
+        }
+      },
+      "tables": [
+        "passages.csv"
+      ],
+      "lineage": [],
+      "prompt_source": "author_written_prompts_new_and_new2_reconstructed_train_prompts_in_train_regen",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "Per-row requested and served ids, provider and timestamp. Calls with a served id different from the request were withheld by the author. train_regen splits answer reconstructed competition prompts and are excluded as official prompt variants. Open Pool v19 carried only 266 gemini-3.7 rows of this source without row dates."
+    },
+    "rayanbabur/ntl-curated-pool": {
+      "version": 1,
+      "decision": "exclude",
+      "reason": "license_unknown"
+    },
+    "tadeuhayashida/ntl-gen003-claude-panel": {
+      "version": 1,
+      "decision": "exclude",
+      "reason": "a1_source_pinned_through_open_pool"
+    },
+    "teddybrown414/glm53-user-prefix-likelihood-ntl-train": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "features_of_official_text"
+    },
+    "teddybrown414/kimi-k3-likelihood-name-that-llm": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "features_of_official_text"
+    },
+    "tensura911/ntl-v101-tpu-data": {
+      "version": 1,
+      "decision": "audit",
+      "reason": "repackaged_lineage",
+      "adapter": "repackaged_pool",
+      "files": {
+        "clean_open_pool.parquet": {
+          "bytes": 70074873,
+          "sha256": "b1db68f6260c39ae99524f4f2242d5dc8ad282d35138a48336471a0cf5affa6b"
+        }
+      },
+      "tables": [
+        "clean_open_pool.parquet"
+      ],
+      "lineage": [
+        "crtproduction/name-that-llm-open-pool"
+      ],
+      "prompt_source": "upstream_sources",
+      "protocol": {
+        "allowed": true,
+        "first_party": false,
+        "verified": true,
+        "checked": true
+      },
+      "note": "No card text. Exact-key audit only."
+    },
+    "wenimohamed/name-that-llm-stylometry-features-v1": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "aggregate_features"
+    },
+    "yuna5577/ntl-reference-lm-likelihood-features": {
+      "version": 1,
+      "decision": "not_text",
+      "reason": "features_of_official_text"
+    },
+    "zhangyiji/ntl-train-as-test-2699": {
+      "version": 1,
+      "decision": "exclude",
+      "reason": "competition_data_copy"
+    }
+  }
+}

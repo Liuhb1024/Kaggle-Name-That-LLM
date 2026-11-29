@@ -14,6 +14,7 @@
 6. [V31 Qwen3-8B 单卡推理](docs/v31-single-gpu.md)：核对适配器来源，在 3090 Ti 上测合成样本、锚点、耗时与显存。
 
 7. [q8pool 单卡训练与提交](docs/member-q8pool.md)：完整 V31 更换成员的独立实验。
+8. [opus085 候选 C3](docs/crj-candidate.md)：净新增数据审计与成对复判，C1 出分后再决定是否提交。
 
 ## 项目在做什么
 
@@ -42,9 +43,11 @@ Kaggle-Name-That-LLM/
 │   ├── notebook.py                 # Notebook生成逻辑
 │   └── __init__.py                 # 包标识
 ├── configs/member_q8pool_v1.toml    # A1 预登记配方与门槛
+├── configs/crj_v1.toml / crj_sources_v1.json # opus085 预登记门槛与新增来源锁
 ├── src/ntl_member/                 # 公开数据审计、单卡训练和 V31 成员导出
 ├── src/ntl_repro/                  # 已有 V31 单分支推理实现
 ├── tests/                          # 合成数据测试，不含比赛原文
+├── reports/                        # 白名单聚合报告（A1、opus085 数据审计）
 ├── scripts/                        # 生成、离线执行、官方对照与检查
 ├── notebooks/official_baseline.ipynb # 生成的Kaggle交付文件，最后再读
 ├── data/
@@ -54,7 +57,9 @@ Kaggle-Name-That-LLM/
 ├── docs/
 │   ├── learning-guide.md           # 学习入口与模块地图
 │   ├── specs/member-q8pool-v1.md   # Opus 的 A1 规格
+│   ├── specs/opus085-brief.md      # opus085 候选委托
 │   ├── member-q8pool.md            # A1 运行与交接
+│   ├── crj-candidate.md            # opus085 候选设计与运行
 │   ├── running.md                  # 命令手册
 │   ├── server-workflow.md           # 服务器首跑和模型交付边界
 │   ├── baseline-reproduction.md    # 真实复现证据

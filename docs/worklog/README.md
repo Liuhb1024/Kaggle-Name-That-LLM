@@ -8,3 +8,4 @@
 - [首次 Kaggle 提交摘要](baseline-submission-summary.md)：私有 Notebook 平台运行、隐藏重跑失败与修复重试。原始操作日志仅在本机保留。
 
 冻结的前置调研仍在 ../research/2026-11-15/snapshot/，其原始文件和 manifest 不变。浏览器自动 traces 已移出仓库，存入本机 Codex 私有任务归档；官方 ZIP 在 data/raw/downloads 的独立保留副本不变。环境和测试缓存属于本地工具产物，均不纳入 Git 或作品集。
+- [opus085 交接](opus085-handoff.md)：C3 候选的路线选择、数据净增证据、检查输出和复审清单。

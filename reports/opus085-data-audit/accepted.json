@@ -1,0 +1,194 @@
+{
+  "coltondowning/ntl-panel-completion": {
+    "version": 7,
+    "decision": "audit",
+    "reason": "candidate_text",
+    "license": "CC0: Public Domain",
+    "license_allowed": true,
+    "public": true,
+    "attribution": "https://www.kaggle.com/datasets/coltondowning/ntl-panel-completion/versions/7",
+    "files": {
+      "README.md": {
+        "bytes": 11231,
+        "sha256": "b33feda363292f3155624c5badf5371a0b7f3c4c81e39893ba8e793f42813c11"
+      },
+      "ntl_panel_completion.csv": {
+        "bytes": 2603422,
+        "sha256": "3daaf91213914f3450c24d3c5deb4288e50e6982245439ae40724753c12133c4"
+      },
+      "spend.csv": {
+        "bytes": 129,
+        "sha256": "9920ce18d83a40cdbbfe11909db23ba3f0c5703022325f681cc445e78b28a303"
+      }
+    },
+    "lineage": [],
+    "prompt_source": "open_pool_v16_recovered_prompts_with_word_count_suffix",
+    "rows": 1745,
+    "passed_rules": 430,
+    "accepted_rows": 430,
+    "requested_to_served": {
+      "google/gemini-3.7-flash -> google/gemini-3.7-flash": 1134,
+      "qwen/qwen3.8-max-0902 -> qwen/qwen3.8-max-0902": 611
+    },
+    "providers": {
+      "Google": 1134,
+      "Alibaba": 611
+    },
+    "routes": {
+      "openrouter": 1745
+    },
+    "generation_dates": {
+      "min": "2026-11-23",
+      "max": "2026-11-23",
+      "row_dated_fraction": 1.0
+    },
+    "tiers_passed": {
+      "B": 430
+    },
+    "rule_counts": {
+      "F3": 1077,
+      "passed_rules": 430,
+      "F5": 238
+    },
+    "kb_proxy_passed": 0,
+    "kb_proxy_after_ruling_passed": 0,
+    "accepted_by_class": {
+      "qwen3.8-max": 430
+    },
+    "accepted_by_tier": {
+      "B": 430
+    }
+  },
+  "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+    "version": 13,
+    "decision": "audit",
+    "reason": "original_of_repackaged_rows",
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_allowed": true,
+    "public": true,
+    "attribution": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset/versions/13",
+    "files": {
+      "README.md": {
+        "bytes": 44776,
+        "sha256": "e3a0ea8699926cbb7d1bf97f36f24458c7c01c39b00c9d23c7bbbe53e00d8f57"
+      },
+      "CHANGELOG.md": {
+        "bytes": 11485,
+        "sha256": "ea0eff794ba67baccab9d72da32f349bf622a444f87662a8218458a75388e0ae"
+      },
+      "passages.csv": {
+        "bytes": 23249502,
+        "sha256": "09bc4f4e3c09f32dacee2093666327a4ffb4ae080c5a017c4c0a8c04df43ebe9"
+      },
+      "provenance_summary.json": {
+        "bytes": 23125,
+        "sha256": "a3d76b7edeb8e35ac89c754ec4bab935df668b1a6da6549075b3835be2e59f4d"
+      },
+      "label_summary.csv": {
+        "bytes": 17194,
+        "sha256": "933a4a62574cb7dcaee42bac6e29602fb217851138619fb00511374a9423a336"
+      }
+    },
+    "lineage": [],
+    "prompt_source": "author_written_prompts_new_and_new2_reconstructed_train_prompts_in_train_regen",
+    "rows": 15226,
+    "passed_rules": 6617,
+    "accepted_rows": 6617,
+    "requested_to_served": {
+      "moonshotai/kimi-k3 -> moonshotai/kimi-k3": 1047,
+      "z-ai/glm-5.3-flash -> z-ai/glm-5.3-flash": 757,
+      "claude-opus-5 -> claude-opus-5": 753,
+      "claude-sonnet-5 -> claude-sonnet-5": 753,
+      "claude-opus-4-6 -> claude-opus-4-6": 750,
+      "claude-fable-5 -> claude-fable-5": 743,
+      "z-ai/glm-5.3 -> z-ai/glm-5.3": 737,
+      "qwen/qwen3.8-max-0902 -> qwen/qwen3.8-max-0902": 728,
+      "claude-opus-4-8 -> claude-opus-4-8": 727,
+      "google/gemini-3.8-flash -> google/gemini-3.8-flash": 700,
+      "google/gemini-3.1-pro-preview -> google/gemini-3.1-pro-preview": 694,
+      "google/gemini-3.6-flash -> google/gemini-3.6-flash": 685,
+      "gemini-3.7-flash -> gemini-3.7-flash": 631,
+      "openai/gpt-5.6-sol -> openai/gpt-5.6-sol": 615,
+      "openai/gpt-5.6-luna -> openai/gpt-5.6-luna": 615,
+      "openai/gpt-5.5-2026-04-23 -> openai/gpt-5.5-2026-04-23": 615,
+      "openai/gpt-5.6-terra -> openai/gpt-5.6-terra": 615,
+      "openai/gpt-6-astra -> openai/gpt-6-astra": 615,
+      "gpt-5.6-luna -> gpt-5.6-luna": 302,
+      "gpt-5.5-2026-04-23 -> gpt-5.5-2026-04-23": 302,
+      "gpt-5.6-terra -> gpt-5.6-terra": 295,
+      "gpt-5.6-sol -> gpt-5.6-sol": 292,
+      "gpt-6-astra -> gpt-6-astra": 287,
+      "gemini-3.8-flash -> gemini-3.8-flash": 216,
+      "gemini-3.6-flash -> gemini-3.6-flash": 216,
+      "gemini-3.1-pro-preview -> gemini-3.1-pro-preview": 215,
+      "google/gemini-3.7-flash -> google/gemini-3.7-flash": 81,
+      "anthropic/claude-opus-4-6@default -> anthropic/claude-opus-4-6@default": 60,
+      "anthropic/claude-opus-4-8@default -> anthropic/claude-opus-4-8@default": 60,
+      "anthropic/claude-opus-5@default -> anthropic/claude-opus-5@default": 60,
+      "anthropic/claude-sonnet-5@default -> anthropic/claude-sonnet-5@default": 60
+    },
+    "providers": {
+      "Kaggle Model Proxy (backend not exposed)": 5050,
+      "Anthropic (first-party API)": 3726,
+      "Z.AI": 1494,
+      "OpenAI (first-party API)": 1478,
+      "Alibaba": 1359,
+      "Google Vertex AI express mode (google-genai SDK, first-party)": 1278,
+      "Moonshot AI": 416,
+      "Google AI Studio": 344,
+      "Google": 81
+    },
+    "routes": {
+      "kaggle_proxy": 5050,
+      "anthropic": 3726,
+      "openrouter": 3694,
+      "openai": 1478,
+      "vertex": 1278
+    },
+    "generation_dates": {
+      "min": "2026-10-16",
+      "max": "2026-11-11",
+      "row_dated_fraction": 1.0
+    },
+    "tiers_passed": {
+      "A": 3455,
+      "B": 3162
+    },
+    "rule_counts": {
+      "passed_rules": 6617,
+      "official_prompt_variant": 4426,
+      "F3": 1520,
+      "kb_proxy_after_ruling": 952,
+      "F6": 725,
+      "duplicate_d0": 702,
+      "inherits_d0:F5": 266,
+      "F2": 17,
+      "inherits_d0:F3": 1
+    },
+    "kb_proxy_passed": 1579,
+    "kb_proxy_after_ruling_passed": 0,
+    "accepted_by_class": {
+      "qwen3.8-max": 464,
+      "gpt-5.6-luna": 440,
+      "gpt-5.5": 434,
+      "gpt-5.6-sol": 431,
+      "glm-5.3-flash": 423,
+      "gpt-5.6-terra": 423,
+      "glm-5.3": 413,
+      "gemini-3.1-pro-preview": 412,
+      "gpt-6-astra": 409,
+      "claude-fable-5": 408,
+      "claude-sonnet-5": 392,
+      "gemini-3.6-flash": 391,
+      "gemini-3.8-flash": 387,
+      "claude-opus-5": 385,
+      "claude-opus-4-8": 354,
+      "claude-opus-4-6": 344,
+      "gemini-3.7-flash": 107
+    },
+    "accepted_by_tier": {
+      "A": 3455,
+      "B": 3162
+    }
+  }
+}

@@ -105,3 +105,5 @@ git diff --check
 首次平台运行、失败和修复重试均由代理执行，见[提交摘要](worklog/baseline-submission-summary.md)。不自动重复提交，也不根据分数改参数。
 
 A1 的服务器命令、续跑、私有成员资产与离线 Kaggle 交接见 [q8pool 运行手册](member-q8pool.md)。
+
+opus085 候选 C3 的数据审计、服务器命令与 Notebook 生成见 [CRJ 候选手册](crj-candidate.md)。

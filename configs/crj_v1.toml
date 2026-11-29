@@ -1,0 +1,44 @@
+run_name = "opus085-crj-v1"
+seed = 0
+
+# Reused, digest-verified A1 artifacts. The member recipe is read from member_q8pool_v1.toml.
+[pins]
+a1_commit = "d7c006df026c06904e30239e48cb64845d815b82"
+a1_config_sha256 = "da5883cab2974fd90f45cf12bf2b834eff38d088da9618d9e0ce1ad0b73c7c59"
+folds_digest = "ff3453131989daf2379816eef5ed02086ec0a6488e20815d0bd2ef35c1c40193"
+v31_json_sha256 = "1556c5110b52c917144cd961610f2fc6fd803d4c3982b4e6d2e977273eb9038d"
+c1_dataset = "huabi1024/ntl-q8pool-member-v1"
+c1_dataset_version = 1
+c1_manifest_sha256 = "d9dd22c341bc513a55810d6d6aeca91df91e7ef91bb3d3fca6928cd5e5ce0f9a"
+sources = "configs/crj_sources_v1.json"
+data_audit_report = "reports/opus085-data-audit/net_new.json"
+
+# Pair-gated re-judge. Registered from official prompt folds only; GLM belongs to V31's
+# likelihood stage and never takes part.
+[crj]
+excluded_families = ["glm"]
+min_support = 8
+thresholds = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0]
+precision_lcb = 0.80
+wilson_z = 1.96
+min_net_fixes = 3
+max_change_fraction = 0.03
+
+[gates]
+crj_min_nested_net_fixes = 5
+crj_min_positive_fraction = 0.90
+d1_weak_recall = 0.50
+d1_min_weak_class_rows = 1000
+d1_member_min_delta = 0.005
+d1_member_min_positive_fraction = 0.90
+probe_peak_reserved_gib = 16.0
+probe_reference_error = 0.02
+parity_argmax_agreement = 0.995
+parity_mean_abs_logp = 0.02
+
+[evaluation]
+bootstrap_resamples = 10000
+
+[kaggle]
+crj_dataset_handle = "huabi1024/ntl-q8pool-crj-v1"
+d1_member_dataset_handle = "huabi1024/ntl-q8pool-member-d1"

@@ -1,0 +1,31 @@
+# 给 Claude Opus 5.5 Max 的本地实施委托 · Name That LLM · 2026-11-29
+
+你是这个新候选的技术负责人、实现者。目标是我们自己账号的 Kaggle 公榜 balanced accuracy ≥ 0.850。请深度 review 现有代码与证据，选定一项最有机会带来独立增益的改进，直接在当前 Git worktree 把它写成可运行、可审查的完整候选。数据搜集和整理代码也由你负责。你有权推翻下述首选假设，但要给出依据。用户接下来会把你的完成报告交给 Codex 独立复审，复审通过后才推 GitHub、在单卡服务器执行。C1 先评分，新候选随后另交一次。请在本地实现、测试和交付即停；保留服务器运行与正式提交给下一阶段。不要发送凭据、访问用户其他聊天或个人文件。
+
+## 从这里开始
+
+- 本目录这个独立分支为 `codex/opus-085`，起点为 `f8b310e59b5a0341c94a8718bf12f287a0fe947f`，训练实现为 `d7c006df026c06904e30239e48cb64845d815b82`。代码、测试、Notebook 生成器、运行入口和交付报告必须写进本工作树。读根目录 AGENTS.md、docs/specs/member-q8pool-v1.md、docs/member-public-data.md、docs/member-q8pool.md、docs/worklog/submissions.md 和 reports/member-q8pool-v1/。本次新增授权为另做一个候选；既有分支、C1 归档、来源锁、门槛和排队任务维持原状。
+- 先读 src/ntl_member/{pool,sources,train,batching,metrics,stages,v31_bridge}.py、scripts/build_v31_member_notebook.py、scripts/run_member_server.sh，再按需读对应测试。用 git diff 展示新增路径及必要共享变更。私有运行包、原文、逐条预测、权重、日志只放忽略目录。不要读取凭据或把原始样本发给聊天模型；本地程序可处理本次获准的公开数据，并在 Kiro 输出中仅呈现统计。无需开服务器、下载大底座、购买 API 或再次造数据。
+- 官方训练集 2,699 条、150 个 prompt_id、18 类。Kaggle 隐藏重跑约 4,000 条，类别不等量；公开示例只有 3 条。题组信息仅限推理时确实可用的字段，不能假设每组 18 类各一条。公榜覆盖约 40% 隐藏集。[数据](https://www.kaggle.com/competitions/name-that-llm/data) · [比赛说明与评估](https://www.kaggle.com/competitions/name-that-llm/overview/description) · [公榜](https://www.kaggle.com/competitions/name-that-llm/leaderboard)
+- 我们的完整 V31 私有复跑公榜 **0.717**；单个 Qwen3-8B Claude LoRA plain 分支公榜 **0.465**。旧服务器 216 行融合预览 0.986 含适配器训练样本。C1 在完整 V31 中只把 q8v5 替换为自训 q8pool。C1 Notebook 375441363，已上传私有成员 v1，36 个单元与本地审查版一致，46 个原输入版本加 1 个私有输入，T4×2、离线。本次交接时最近确认状态是保存运行排队；无 C1 公榜分数。用户要求让其自行排队。[V31 原始代码](https://www.kaggle.com/kernels/scriptcontent/372363760/download) · [我方原版](https://www.kaggle.com/code/huabi1024/name-that-llm-full-v31-reproduction?scriptVersionId=374825819) · [C1](https://www.kaggle.com/code/huabi1024/name-that-llm-v31-c1-q8pool?scriptVersionId=375441363) · [正式提交记录](https://www.kaggle.com/competitions/name-that-llm/submissions)
+- 11 月 29 日现场公榜第一 NguyenThanhNhan，**0.813**。从我方实测 0.717 到 0.850 须 +0.133，比当前榜首高 0.037。公开作者的可定位得分版本为残差家族门控 V79 **0.730** 和配对消融 V9 **0.728**。请读实际实现及许可，分清标题、最佳版本和当前版本。[0.730 固定版本](https://www.kaggle.com/code/ozertuu/0-730-residual-sibling-gating-pb115-hybrid?scriptVersionId=374677122) · [0.728 固定版本](https://www.kaggle.com/code/goodpjw2008/name-that-llm-paired-lb-ablations-lb-0-728?scriptVersionId=374765946) · [V31 作者的后续 PB115 / sibling odds / 27B 路线](https://www.kaggle.com/code/lightningv08/0-724-glm-pb115-sibling-odds-qwen3-8-27b)
+
+## 哪些错误值得修
+
+S1 0.57125、五折 S2 0.58752、官方数据对照 C0 0.44264；S2−C0 +0.14487，按题配对 95% 区间 [0.12528, 0.16444]，配方之间也有差异。这些是本地成员结果，不代表完整融合的收益。S2 家族 balanced accuracy 0.83319，已知真家族时的 sibling 指标 0.66108；指标定义见 metrics.py。S2 的低召回类包括 GLM-5.3 0.280、Fable-5 0.295、Gemini-3.7-Flash 0.400、GPT-5.6-Sol 0.420、GLM-5.3-Flash 0.427、Kimi-K3 0.447。对应池行数分别为 9927、7865、3012、12700、10322、2671。先用无泄漏 OOF 混淆对、数据来源、长度与题组覆盖区分“缺行”“错路由”“同题难区分”和“现有融合已经修好了”。没有可信 V31 OOF 的部分明确记未知，不把全量适配器对官方训练集的输出充作 OOF。用可重建的无泄漏替代基准或独立审计集，说明能支持哪一级推断。
+
+我的首选假设是补有出处的困难类同题样本，配一个小型、可校准且有退路的家族内/跨家族混淆复判器。只在验证支持的混淆对上改判，量化改对几例、改错几例、其余类退化多少。对照另一条现实路线：冻结 27B 得分/表征作独立证据，或在单卡实测可行时做参数高效微调。核对现有 V31 的 27B 资产和特征，避免重复计算同一信号。给出最乐观可修正错误质量与覆盖范围估算。只修 2 类即使从零修到全对，balanced accuracy 的理论最大增量也只有 2/18≈0.111；单一小修补没有证据覆盖 +0.133 的缺口。允许选择别的主线，先写选择依据，再实现一个可关闭的候选。
+
+## 搜索、扩充、分类与审计是交付的一部分
+
+- 已锁的 Open Pool v19 + Extra v2 原始合计 243,748 行，清洗后 188,348 行、65 个来源，实际采样 99,364 行。可信度 A/B/C 各 18,722 / 96,454 / 73,172。用现有三份原件哈希、源锁和排除名单作对照。上游按官方数据的风格和长度筛过，独立来源留出很重要。[Open Pool v19](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/19) · [Extra API v2](https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages/versions/2)
+- 优先核查 [Panel Completion v7](https://www.kaggle.com/datasets/coltondowning/ntl-panel-completion/versions/7)。作者称 1,745 条，其中双标签 Gemini-3.7-Flash 1,134 条、Qwen3.8-Max 611 条，补全 1,467 组的统计依据是上游 v16。元数据 CC0。卡片说明使用恢复的 prompt、部分追加长度指令，Qwen 的服务 ID 带 -0902。必须用 v19 清洗池重新算净增，核查返回 ID、路由、日期和实际 prompt；快照别名最多 B 层。Gemini 服务切换前后分开。不直接按作者完整面板数记入本项目。
+- [Matched Passages v2](https://www.kaggle.com/datasets/markbarney/ntl-matched-passages-five-models-1k/versions/2) 作者称 4,964 条、5 个模型，提供请求、返回 ID 和供应商。API 许可字段是 Other，正文另有条件；许可证及原始权利核清前先隔离。[Exact Extra v1](https://www.kaggle.com/datasets/ankiteshtiwari/ntl-exact-extra-v1/versions/1) 是已有来源重编，其中 exact-gens-v3 旧审计以改写为由排除。沿袭排除和去重，重新打包不能洗掉来源风险。[参考 LM 特征 v1](https://www.kaggle.com/datasets/yuna5577/ntl-reference-lm-likelihood-features/versions/1) 对官方训练文本提取似然，可研究方法；不要计成新增标签文本或未经核验地复用其 OOF。
+- 继续查近期公开 Kaggle、作者仓库与原始数据卡。用程序输出候选与审计通过两份清单，分别记录版本、文件哈希、许可与署名、上游谱系、请求与实际返回 ID、供应商、生成时间、prompt 来源、标签可信等级、接受/隔离原因。按文本与近重复、规范化 prompt、来源镜像去重；曾见验证题的同源变体不可跨折。交付按 18 类 × 来源 × 可信等级的净新增行、独立 prompt、新增配对、缺口和偏差。若净新增为零，报告零并交付可靠对照。不要让模型模仿别的模型写训练文本；不调用付费 API 或 Benchmarks 配额造数。[官方规则](https://www.kaggle.com/competitions/name-that-llm/rules) · [主办方答疑，已发布社区数据与 Benchmarks 配额有不同规定](https://www.kaggle.com/competitions/name-that-llm/discussion/752084)
+
+## 单卡、评估、交付
+
+- 自有 RTX 3090 Ti 24 GB、主机约 31 GiB RAM；已跑通 8B 截断到 24 层。C1 打包曾因父子进程同时持有权重 OOM，同一 commit 恢复成功，见工作记录。训练服务器与 Kaggle 离线双 T4 分别计时、测峰值，不假设双卡显存可直接相加。Qwen3.8-27B 官方是后训练 checkpoint；它与比赛作者标签 qwen3.8-max 身份不同。按 27B 参数估算裸 4-bit 约 12.6 GiB，BF16 约 50.3 GiB，均未计量化元数据、激活、LoRA、工作区与优化器。实现支持短序列实测、自动记录吞吐与峰值；重路线需有量化兼容性、离线素材、参考打分对齐和回退。冻结推理、QLoRA 更新和教师蒸馏各自单独论证。注意 V31 GLM 段已按 8.8 小时截止压缩覆盖，加入分支可能挤掉其他信号。[Qwen3.8-27B 官方卡](https://huggingface.co/Qwen/Qwen3.8-27B) · [现有 8B 底座](https://huggingface.co/Qwen/Qwen3-8B-Base) · [QLoRA 原论文](https://arxiv.org/abs/2305.14314) · [llama.cpp 推理实现](https://github.com/ggml-org/llama.cpp)
+- 同一份 prompt_id 五折和种子，折内拟合阈值、特征与校准；额外留出整来源/整题组。预登记是否继续的判据。至少拆开“旧数据旧方法、仅加净新增、仅改方法、两者合并”。报告 per-class recall、混淆、各折和按 prompt 配对 bootstrap 区间、运行成本。注明只在哪些样本两种预测均可公正比较。说明什么结果会让你停止 27B 或撤回该分支。不要用估计、合成冒烟或训练分冒充真实 Kaggle 成绩。
+- 先深读并记录关键代码位置与证据，再直接动手。行为改动先失败测试再实现；覆盖数据锁重放、重复与别名、空/残缺题组、折泄漏、离线推理、资源失败和恢复。提供单命令服务器入口，含小显存探针、准备数据、训练、评估、打包、日志、哈希、断点恢复；Notebook 由源码生成，输出满足官方 id/model 契约的 submission.parquet。服务器及 Kaggle 实测暂列待验证。使用现有项目测试与审计工具，保留 C1 回归。
+- 本地交付写入 docs/worklog/opus085-handoff.md：你实际选择的路线和为何、变更文件、diff 获取命令、已运行检查和真实输出、数据来源及净增证据、各项尚待验证之处、给 Codex 的高风险复审清单，以及复审通过后可贴在服务器执行的一条命令。如需尚不存在的远端 commit，给出生成锁定命令的方式，不能虚构 SHA。完成时请在 Kiro 会话里用中文直接给用户这份报告的路径。独立复审后才授权推送和上卡；C1 出分后再考虑本候选的正式提交。0.850 是公榜验收目标，若证据不足请如实交代，不承诺分数。

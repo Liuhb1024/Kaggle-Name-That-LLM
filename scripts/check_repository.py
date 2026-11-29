@@ -81,6 +81,18 @@ def main() -> None:
             env_file and path.name != ".env.example"
         ):
             failures.append(f"Credential filename is Git-visible: {relative}")
+        if relative.parts[:2] in (
+            ("reports", "opus085-data-audit"),
+            ("reports", "opus085-crj-v1"),
+        ):
+            from ntl_member.crj_report import check_file as check_opus085
+
+            try:
+                if len(relative.parts) != 3:
+                    raise ValueError("unexpected subdirectory")
+                check_opus085(path)
+            except (OSError, ValueError, TypeError, KeyError, AttributeError):
+                failures.append(f"Invalid public report: {relative}")
         if relative.parts[:2] == ("reports", "member-q8pool-v1"):
             from ntl_member.report import check_file
 

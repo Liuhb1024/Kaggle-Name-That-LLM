@@ -1,0 +1,286 @@
+{
+  "rows_by_class": {
+    "claude-fable-5": 408,
+    "claude-opus-4-6": 344,
+    "claude-opus-4-8": 354,
+    "claude-opus-5": 385,
+    "claude-sonnet-5": 392,
+    "gemini-3.1-pro-preview": 412,
+    "gemini-3.6-flash": 391,
+    "gemini-3.7-flash": 107,
+    "gemini-3.8-flash": 387,
+    "glm-5.3": 413,
+    "glm-5.3-flash": 423,
+    "gpt-5.5": 434,
+    "gpt-5.6-luna": 440,
+    "gpt-5.6-sol": 431,
+    "gpt-5.6-terra": 423,
+    "gpt-6-astra": 409,
+    "kimi-k3": 0,
+    "qwen3.8-max": 894
+  },
+  "by_class_source_tier": {
+    "claude-fable-5": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 408
+      }
+    },
+    "claude-opus-4-6": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 343,
+        "B": 1
+      }
+    },
+    "claude-opus-4-8": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 354
+      }
+    },
+    "claude-opus-5": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 385
+      }
+    },
+    "claude-sonnet-5": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 391,
+        "B": 1
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 215,
+        "B": 197
+      }
+    },
+    "gemini-3.6-flash": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 216,
+        "B": 175
+      }
+    },
+    "gemini-3.7-flash": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 107
+      }
+    },
+    "gemini-3.8-flash": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 216,
+        "B": 171
+      }
+    },
+    "glm-5.3": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "B": 413
+      }
+    },
+    "glm-5.3-flash": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "B": 423
+      }
+    },
+    "gpt-5.5": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "B": 434
+      }
+    },
+    "gpt-5.6-luna": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 205,
+        "B": 235
+      }
+    },
+    "gpt-5.6-sol": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 205,
+        "B": 226
+      }
+    },
+    "gpt-5.6-terra": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 205,
+        "B": 218
+      }
+    },
+    "gpt-6-astra": {
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "A": 205,
+        "B": 204
+      }
+    },
+    "qwen3.8-max": {
+      "coltondowning/ntl-panel-completion": {
+        "B": 430
+      },
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset": {
+        "B": 464
+      }
+    }
+  },
+  "independent_prompts": 493,
+  "cells_added_to_reference_prompts": 430,
+  "cross_label_pairs_created": 15551,
+  "quarantine_potential_by_class": {
+    "claude-fable-5": 0,
+    "claude-opus-4-6": 0,
+    "claude-opus-4-8": 0,
+    "claude-opus-5": 0,
+    "claude-sonnet-5": 0,
+    "gemini-3.1-pro-preview": 0,
+    "gemini-3.6-flash": 0,
+    "gemini-3.7-flash": 0,
+    "gemini-3.8-flash": 0,
+    "glm-5.3": 995,
+    "glm-5.3-flash": 978,
+    "gpt-5.5": 0,
+    "gpt-5.6-luna": 0,
+    "gpt-5.6-sol": 0,
+    "gpt-5.6-terra": 0,
+    "gpt-6-astra": 0,
+    "kimi-k3": 988,
+    "qwen3.8-max": 998
+  },
+  "rule_counts": {
+    "duplicate_d0": 315863,
+    "inherits_d0:F7": 69386,
+    "inherits_d0:F6": 15443,
+    "passed_rules": 11006,
+    "lineage_audited_original": 9863,
+    "inherits_d0:F5": 6883,
+    "official_prompt_variant": 5023,
+    "inherits_d0:F4": 2939,
+    "F3": 2599,
+    "F5": 1237,
+    "lineage_unverified": 1089,
+    "kb_proxy_after_ruling": 952,
+    "lineage_excluded": 870,
+    "F6": 725,
+    "inherits_d0:F3": 568,
+    "F2": 20,
+    "inherits_d0:F8_F9_F10_F12": 6,
+    "near_duplicate_d0": 1
+  },
+  "gemini_service_windows": {
+    "after_cutoff": {
+      "excluded": 3136
+    },
+    "before_cutoff": {
+      "excluded": 1437,
+      "passed": 1297
+    },
+    "unknown": {
+      "excluded": 85700
+    }
+  },
+  "typography_audit_only": {
+    "claude-fable-5": {
+      "em_dash": 0.821078431372549,
+      "spaced_em_dash": 0.004901960784313725,
+      "curly_apostrophe": 0.0,
+      "curly_double": 0.0
+    },
+    "claude-opus-4-6": {
+      "em_dash": 0.811046511627907,
+      "spaced_em_dash": 0.25290697674418605,
+      "curly_apostrophe": 0.0,
+      "curly_double": 0.0
+    },
+    "claude-opus-4-8": {
+      "em_dash": 0.6779661016949152,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.0,
+      "curly_double": 0.0
+    },
+    "claude-opus-5": {
+      "em_dash": 0.7948051948051948,
+      "spaced_em_dash": 0.3038961038961039,
+      "curly_apostrophe": 0.0,
+      "curly_double": 0.0
+    },
+    "claude-sonnet-5": {
+      "em_dash": 0.8086734693877551,
+      "spaced_em_dash": 0.002551020408163265,
+      "curly_apostrophe": 0.01020408163265306,
+      "curly_double": 0.0
+    },
+    "gemini-3.1-pro-preview": {
+      "em_dash": 0.14320388349514562,
+      "spaced_em_dash": 0.0048543689320388345,
+      "curly_apostrophe": 0.33980582524271846,
+      "curly_double": 0.007281553398058253
+    },
+    "gemini-3.6-flash": {
+      "em_dash": 0.22762148337595908,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.3657289002557545,
+      "curly_double": 0.0025575447570332483
+    },
+    "gemini-3.7-flash": {
+      "em_dash": 0.9719626168224299,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.5607476635514018,
+      "curly_double": 0.028037383177570093
+    },
+    "gemini-3.8-flash": {
+      "em_dash": 0.25064599483204136,
+      "spaced_em_dash": 0.007751937984496124,
+      "curly_apostrophe": 0.4496124031007752,
+      "curly_double": 0.007751937984496124
+    },
+    "glm-5.3": {
+      "em_dash": 0.837772397094431,
+      "spaced_em_dash": 0.11864406779661017,
+      "curly_apostrophe": 0.0,
+      "curly_double": 0.0
+    },
+    "glm-5.3-flash": {
+      "em_dash": 0.8439716312056738,
+      "spaced_em_dash": 0.16548463356973994,
+      "curly_apostrophe": 0.0,
+      "curly_double": 0.0
+    },
+    "gpt-5.5": {
+      "em_dash": 0.22350230414746544,
+      "spaced_em_dash": 0.002304147465437788,
+      "curly_apostrophe": 0.5345622119815668,
+      "curly_double": 0.21889400921658986
+    },
+    "gpt-5.6-luna": {
+      "em_dash": 0.45227272727272727,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.5613636363636364,
+      "curly_double": 0.21136363636363636
+    },
+    "gpt-5.6-sol": {
+      "em_dash": 0.31786542923433875,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.54292343387471,
+      "curly_double": 0.16241299303944315
+    },
+    "gpt-5.6-terra": {
+      "em_dash": 0.3191489361702128,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.557919621749409,
+      "curly_double": 0.19858156028368795
+    },
+    "gpt-6-astra": {
+      "em_dash": 0.33496332518337407,
+      "spaced_em_dash": 0.0,
+      "curly_apostrophe": 0.6577017114914425,
+      "curly_double": 0.15158924205378974
+    },
+    "qwen3.8-max": {
+      "em_dash": 0.3288590604026846,
+      "spaced_em_dash": 0.006711409395973154,
+      "curly_apostrophe": 0.2740492170022371,
+      "curly_double": 0.03691275167785235
+    }
+  },
+  "gaps": {
+    "zero_net_new_classes": 1,
+    "classes": [
+      "kimi-k3"
+    ]
+  }
+}
