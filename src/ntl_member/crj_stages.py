@@ -184,12 +184,15 @@ def readouts(
 
 
 def parity(ours: dict[str, np.ndarray], reference: np.ndarray, gates: dict[str, Any]) -> dict:
+    from .package import v31_export_logp
+
     fp, bf = ours["fp16"], ours["bf16"]
+    difference = v31_export_logp(fp) - reference
     result = {
         "argmax_agreement": float(np.mean(fp.argmax(1) == reference.argmax(1))),
-        "mean_abs_logp": float(np.abs(fp - reference).mean()),
+        "mean_abs_logp": float(np.abs(difference).mean()),
         "relative_error": float(
-            np.linalg.norm(fp - reference) / max(float(np.linalg.norm(reference)), 1e-12)
+            np.linalg.norm(difference) / max(float(np.linalg.norm(reference)), 1e-12)
         ),
         "precision_argmax_agreement": float(np.mean(fp.argmax(1) == bf.argmax(1))),
     }

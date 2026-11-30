@@ -9,14 +9,30 @@ def test_parity_uses_absolute_macro_recall_difference_and_log_probs():
     y = np.tile(np.arange(18), 4)
     logp = np.log(0.82 * np.eye(18)[y] + 0.01)
     targets = [LABELS[i] for i in y]
-    result = package.check_parity(logp, logp, logp, targets)
-    assert result["parity_mean_abs_logp"] == 0.0
+    exported = np.log(np.exp(logp) + 1e-12)
+    result = package.check_parity(exported, logp, logp, targets)
+    assert result["parity_mean_abs_logp"] < 1e-12
     with pytest.raises(ValueError, match="parity"):
         package.check_parity(logp[:, ::-1], logp, logp, targets)
     with pytest.raises(ValueError, match="precision"):
         package.check_parity(logp, logp, logp[:, ::-1], targets)
     with pytest.raises(ValueError):
         package.check_parity(logp, np.full_like(logp, np.nan), logp, targets)
+
+
+def test_parity_compares_the_exported_v31_probability_floor():
+    logits = np.full((18, 18), -30.0)
+    np.fill_diagonal(logits, 0.0)
+    raw = logits - np.log(np.exp(logits).sum(axis=1, keepdims=True))
+    exported = np.log(np.exp(raw) + 1e-12)
+    result = package.check_parity(exported, raw, raw, list(LABELS))
+    assert result["parity_argmax_agreement"] == 1
+    assert result["parity_mean_abs_logp"] < 1e-12
+
+    different = np.full_like(raw, -np.log(19.0))
+    different[np.diag_indices(18)] += np.log(2.0)
+    with pytest.raises(ValueError, match="parity"):
+        package.check_parity(exported, different, different, list(LABELS))
 
 
 def test_adapter_keys_match_real_modules_and_have_both_factors():

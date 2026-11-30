@@ -115,6 +115,11 @@ def _validate_matrix(data: np.ndarray, rows: int) -> None:
         raise ValueError("Expected normalized log-probabilities")
 
 
+def v31_export_logp(logp: np.ndarray) -> np.ndarray:
+    """Match the pinned runner's decide_scores export with sinkhorn disabled."""
+    return np.logaddexp(logp.astype(np.float64), np.log(1e-12))
+
+
 def check_parity(
     reference: np.ndarray,
     fp16: np.ndarray,
@@ -133,7 +138,7 @@ def check_parity(
     result = {
         "parity_argmax_agreement": float(np.mean(ref == fp)),
         "parity_ba_diff": abs(scores[0] - scores[1]),
-        "parity_mean_abs_logp": float(np.abs(reference - fp16).mean()),
+        "parity_mean_abs_logp": float(np.abs(reference - v31_export_logp(fp16)).mean()),
         "precision_argmax_agreement": float(np.mean(bf == fp)),
         "precision_ba_diff": abs(scores[1] - scores[2]),
     }
